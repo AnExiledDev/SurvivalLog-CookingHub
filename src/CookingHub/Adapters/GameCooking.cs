@@ -386,6 +386,7 @@ internal sealed partial class GameCooking : ICookGame, IKitchenWatch
     /// Food the player can reach: their bag and every home storage the game counts for building costs, skipping storage
     /// the game keeps out of that pool. That pool lists what every stove's pot holds too, so pots are skipped: taking food
     /// out of a cooking pot makes the game stop that stove (Cooking_RunningState.Update, CancelCookingByIngredientLost).
+    /// Food the player locked in the bag is left out, as the game leaves it out when it fills a recipe.
     /// </summary>
     private List<Core.Stack> ReadStock(Il2CppSystem.Collections.Generic.List<ItemData>? available, Cookbook book, ConfigManager config, long roleId, int hour, Places places)
     {
@@ -395,7 +396,7 @@ internal sealed partial class GameCooking : ICookGame, IKitchenWatch
         {
             var item = available[i];
 
-            if (item == null || item.ItemCount <= 0 || !book.Items.TryGetValue(item.ItemConfigId, out var known) || !known.CanCook) continue;
+            if (item == null || item.ItemCount <= 0 || item.Locked || !book.Items.TryGetValue(item.ItemConfigId, out var known) || !known.CanCook) continue;
             if (item.OwnerId != roleId && places.IsSetApart(item.OwnerId)) continue;
 
             stock.Add(StackOf(item, config, hour, places.Name(item.OwnerId)));
@@ -504,7 +505,7 @@ internal sealed partial class GameCooking : ICookGame, IKitchenWatch
         return new Fuel(maxSlots, slots?.Count ?? 0, preferred, ReadFuelStock(available, config, preferred, roleId, hour, places));
     }
 
-    /// <summary>The player's stacks of the given fuel kinds, from the same bag and storages food is read from.</summary>
+    /// <summary>The player's stacks of the given fuel kinds, from the same bag and storages food is read from, less what the player locked.</summary>
     private List<Core.Stack> ReadFuelStock(Il2CppSystem.Collections.Generic.List<ItemData>? available, ConfigManager config, HashSet<int> kinds, long roleId, int hour, Places places)
     {
         var stock = new List<Core.Stack>();
@@ -513,7 +514,7 @@ internal sealed partial class GameCooking : ICookGame, IKitchenWatch
         {
             var item = available[i];
 
-            if (item == null || item.ItemCount <= 0 || !kinds.Contains(item.ItemConfigId)) continue;
+            if (item == null || item.ItemCount <= 0 || item.Locked || !kinds.Contains(item.ItemConfigId)) continue;
             if (item.OwnerId != roleId && places.IsSetApart(item.OwnerId)) continue;
             if (!RowOf(config, item.ItemConfigId).Burnable) continue;
 

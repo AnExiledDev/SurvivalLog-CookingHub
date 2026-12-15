@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.9
+
+- Food and fuel you locked in your bag stay out of the pot and the stove.
+- Made for Survival Log 1.1.22650.
+
 ## 0.9.8
 
 - With `PutDishesAway` on, Cooking Hub looks for finished dishes only when a cook finishes, a save loads, or a trip starts or ends, instead of every 2 seconds.
