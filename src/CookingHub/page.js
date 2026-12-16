@@ -15,7 +15,7 @@
   var SVG_NS = 'http://www.w3.org/2000/svg';
   // Fail, Normal, Good, Perfect: the order the odds arrive in.
   var TIER_WORD = ['tFail', 'tNormal', 'tGood', 'tPerfect'];
-  var PART_WORD = { fresh: 'partFresh', rotten: 'partRotten', exact: 'partExact', stove: 'partStove' };
+  var PART_WORD = { fresh: 'partFresh', rotten: 'partRotten', exact: 'partExact', stove: 'partStove', difficulty: 'partDifficulty' };
   var SPOILING_HOURS = 24;
 
   var cat = { types: {}, items: {}, recipes: {} };

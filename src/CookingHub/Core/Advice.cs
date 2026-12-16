@@ -23,12 +23,12 @@ public sealed record PotAdvice(IReadOnlyList<ForecastOdds> Lines, IReadOnlyList<
 /// <summary>What the open cooking panel's pot will likely make, and the changes from the player's own food that would make it better.</summary>
 public static class Advice
 {
-    public static PotMix MixOf(Cookbook book, Stove stove) =>
-        new(stove.Pot.Any(stack => stack.IsSpoiled), stove.Pot.Count(stack => book.TypeOf(stack.ItemId) == QualityRules.SeasoningType), stove.QualityBonus);
+    public static PotMix MixOf(Kitchen kitchen, Stove stove) =>
+        new(stove.Pot.Any(stack => stack.IsSpoiled), stove.Pot.Count(stack => kitchen.Book.TypeOf(stack.ItemId) == QualityRules.SeasoningType), stove.QualityBonus, kitchen.DifficultyQuality);
 
     public static PotAdvice For(Kitchen kitchen, Stove stove)
     {
-        var mix = MixOf(kitchen.Book, stove);
+        var mix = MixOf(kitchen, stove);
         var lines = stove.Forecasts.Select(forecast => new ForecastOdds(forecast.RecipeId, OddsOf(kitchen, forecast.RecipeId, mix))).ToList();
         var main = lines.FirstOrDefault(line => line.Odds != null);
 

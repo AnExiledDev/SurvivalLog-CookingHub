@@ -325,7 +325,7 @@ internal sealed partial class GameCooking : ICookGame, IKitchenWatch
 
         var stove = ReadStove(items, available, config, agents, role.InstanceId, hour, places);
 
-        return new CookRead.Ready(new Kitchen(book, level, _cooked, _craftUnlocked, stock, stove, _multiPotLevel));
+        return new CookRead.Ready(new Kitchen(book, level, _cooked, _craftUnlocked, stock, stove, _multiPotLevel, DifficultyExtraParams.CookQualityDelta));
     }
 
     /// <summary>
@@ -442,7 +442,8 @@ internal sealed partial class GameCooking : ICookGame, IKitchenWatch
             cook.SpeedRate,
             cook.HotPotCookTime,
             ReadFuel(available, config, agents, cook, state.CurrentFurnitureId, roleId, hour, places),
-            StackingUnits.IsPresent);
+            StackingUnits.IsPresent,
+            DifficultyExtraParams.CookDurationMul);
     }
 
     /// <summary>The recipes a kind of stove takes, null for all: table data, read once per kind.</summary>

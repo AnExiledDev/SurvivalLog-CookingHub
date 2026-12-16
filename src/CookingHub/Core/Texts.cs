@@ -89,6 +89,7 @@ public static class Texts
         ("partSeasonN", new("{0} seasonings", "{0} 种调味料")),
         ("partExact", new("Exact recipe", "精确配方")),
         ("partStove", new("Stove quality", "灶具品质")),
+        ("partDifficulty", new("Difficulty", "难度")),
         ("nSeason", new("Add {0}", "加入{0}")),
         ("nSwap", new("Swap the spoiled {0} for fresh", "把变质的{0}换成新鲜的")),
         ("nGain", new("about +{0} Perfect", "完美约 +{0}")),

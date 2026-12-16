@@ -41,4 +41,22 @@ public class CookTimeTests
         Assert.Equal(30f, CookTime.FirstDish(30, 0f));
         Assert.Equal(20f, CookTime.FirstDish(30, 1.5f));
     }
+
+    [Fact]
+    public void The_first_dish_time_follows_the_difficulty_cook_time_multiplier()
+    {
+        // A harder run with cooking 1.5 times slower: a 30 second dish on a stove at speed 2 takes 22.5.
+        Assert.Equal(22.5f, CookTime.FirstDish(30, 2f, 1.5f));
+        Assert.Equal(22.5f, CookTime.Pick(null, CookTime.FirstDish(30, 2f, 1.5f)));
+    }
+
+    [Theory]
+    [InlineData(0f)]
+    [InlineData(-1f)]
+    [InlineData(float.NaN)]
+    [InlineData(float.PositiveInfinity)]
+    public void A_multiplier_that_is_not_a_usable_number_leaves_the_time_alone(float durationMul)
+    {
+        Assert.Equal(15f, CookTime.FirstDish(30, 2f, durationMul));
+    }
 }

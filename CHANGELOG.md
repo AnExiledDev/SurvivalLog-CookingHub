@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.10
+
+- Made for Survival Log 1.2.24311.
+- Cook times and the odds now count the run's difficulty, which can make cooking slower and take points off the quality roll.
+
 ## 0.9.9
 
 - Food and fuel you locked in your bag stay out of the pot and the stove.

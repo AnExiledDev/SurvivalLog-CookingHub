@@ -65,4 +65,24 @@ public class CookSpeedupTests
             OverlayPrint.Of(kitchen, true, true, CookQueue.Empty, null, 0, cookSpeedup: 2f),
             OverlayPrint.Of(kitchen, true, true, CookQueue.Empty, null, 0, cookSpeedup: 2f));
     }
+
+    [Fact]
+    public void The_shown_time_follows_the_difficulty_cook_time_multiplier()
+    {
+        var kitchen = PotOfPorkRice();
+        var plain = kitchen.Stove!.CookSeconds(kitchen.Book.Recipes[PorkRice]);
+        var slower = kitchen with { Stove = kitchen.Stove with { DurationMul = 2f } };
+
+        Assert.Equal(plain * 2, slower.Stove!.CookSeconds(slower.Book.Recipes[PorkRice]));
+        Assert.Equal(Math.Round(plain * 2), ShownCookSeconds(slower, 1f));
+    }
+
+    [Fact]
+    public void A_hot_pot_time_follows_the_difficulty_cook_time_multiplier()
+    {
+        var kitchen = PotOfPorkRice();
+        var hotPot = kitchen.Stove! with { IsHotPot = true, HotPotSeconds = 1800, DurationMul = 1.5f };
+
+        Assert.Equal(2700, hotPot.CookSeconds(kitchen.Book.Recipes[PorkRice]));
+    }
 }

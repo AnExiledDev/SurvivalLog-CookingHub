@@ -305,6 +305,7 @@ public static class CookView
         PartKind.Seasoning => "season",
         PartKind.Exact => "exact",
         PartKind.Stove => "stove",
+        PartKind.Difficulty => "difficulty",
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "unknown part"),
     };
 }

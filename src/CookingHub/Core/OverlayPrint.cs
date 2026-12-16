@@ -19,6 +19,7 @@ public static class OverlayPrint
         print.Add(RuntimeHelpers.GetHashCode(kitchen.Book));
         print.Add(kitchen.Level);
         print.Add(kitchen.MultiPotLevel);
+        print.Add(kitchen.DifficultyQuality);
         print.AddSet(kitchen.Cooked);
         print.AddSet(kitchen.CraftUnlocked);
         print.AddStacks(kitchen.Stock);
@@ -127,6 +128,7 @@ public static class OverlayPrint
             Add(BitConverter.SingleToInt32Bits(stove.SpeedRate));
             Add(stove.HotPotSeconds);
             Add(stove.SlotsByUnit ? 1 : 0);
+            Add(BitConverter.SingleToInt32Bits(stove.DurationMul));
 
             if (stove.Fuel is not { } fuel)
             {

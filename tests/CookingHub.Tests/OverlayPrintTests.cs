@@ -152,4 +152,13 @@ public class OverlayPrintTests
 
         Assert.NotEqual(before, Print(game.Kitchen()));
     }
+
+    [Fact]
+    public void A_difficulty_change_changes_the_print()
+    {
+        var kitchen = Stocked().Kitchen();
+
+        Assert.NotEqual(Print(kitchen), Print(kitchen with { DifficultyQuality = -10 }));
+        Assert.NotEqual(Print(kitchen), Print(kitchen with { Stove = kitchen.Stove! with { DurationMul = 2f } }));
+    }
 }

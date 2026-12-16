@@ -20,13 +20,17 @@ public enum PartKind
     Seasoning,
     Exact,
     Stove,
+    Difficulty,
 }
 
 /// <summary>One flat bonus on the roll. Count is how many seasonings a seasoning bonus is for, 0 otherwise.</summary>
 public readonly record struct Part(PartKind Kind, int Value, int Count = 0);
 
-/// <summary>What goes into a pot as far as quality cares: any spoiled food, how many seasonings, and the stove's own bonus.</summary>
-public readonly record struct PotMix(bool HasSpoiled, int Seasonings, int StoveBonus);
+/// <summary>
+/// What goes into a pot as far as quality cares: any spoiled food, how many seasonings, the stove's bonus, and the
+/// difficulty's dish quality change (DifficultyExtraParams.CookQualityDelta).
+/// </summary>
+public readonly record struct PotMix(bool HasSpoiled, int Seasonings, int StoveBonus, int Difficulty = 0);
 
 /// <summary>
 /// The chance of each tier (Fail to Perfect), with the parts that make it: the level's roll floor, each flat bonus,
@@ -99,6 +103,7 @@ public static class Quality
         if (mix.Seasonings > 0) parts.Add(new Part(PartKind.Seasoning, SeasoningBonus(rules, mix.Seasonings), mix.Seasonings));
         if (recipe.IsExact) parts.Add(new Part(PartKind.Exact, rules.Exact));
         if (mix.StoveBonus != 0) parts.Add(new Part(PartKind.Stove, mix.StoveBonus));
+        if (mix.Difficulty != 0) parts.Add(new Part(PartKind.Difficulty, mix.Difficulty));
 
         return parts;
     }

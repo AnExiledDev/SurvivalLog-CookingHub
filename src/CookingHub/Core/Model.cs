@@ -93,6 +93,7 @@ public sealed record Fuel(int Slots, int Used, IReadOnlyCollection<int> Preferre
 /// panel forecasts for it. Allowed is null when the stove takes every recipe. Fuel is null for a stove that burns none
 /// (a juicer, a microwave). HotPotSeconds is 0 when the stove's row gives no hot pot time. SlotsByUnit is true when
 /// each unit of a stack takes a slot of its own in the pot (the Stacking mod's rule), so a stack goes in a unit at a time.
+/// DurationMul is the difficulty's cook time multiplier (DifficultyExtraParams.CookDurationMul).
 /// </summary>
 public sealed record Stove(
     long FurnitureId,
@@ -109,19 +110,21 @@ public sealed record Stove(
     float SpeedRate = 1f,
     int HotPotSeconds = 0,
     Fuel? Fuel = null,
-    bool SlotsByUnit = false)
+    bool SlotsByUnit = false,
+    float DurationMul = 1f)
 {
     private const int DefaultHotPotSeconds = 3600;
 
     /// <summary>
-    /// How long a recipe cooks on this stove in game seconds (Furniture.StartCooking): a hot pot takes its own fixed
-    /// time, anything else the recipe's time divided by the stove's speed.
+    /// How long a recipe cooks on this stove in game seconds (Furniture.StartCooking): a hot pot takes a fixed time,
+    /// anything else the recipe's time divided by the stove's speed. Both are times the difficulty's cook time
+    /// multiplier (Reducer_Web_Cooking.RA_StartCook and Furniture.StartHotPotCooking).
     /// </summary>
     public double CookSeconds(Recipe recipe)
     {
-        if (IsHotPot) return HotPotSeconds > 0 ? HotPotSeconds : DefaultHotPotSeconds;
+        if (IsHotPot) return (HotPotSeconds > 0 ? HotPotSeconds : DefaultHotPotSeconds) * (double)CookTime.Multiplier(DurationMul);
 
-        return recipe.CookSeconds / (SpeedRate > 0 ? SpeedRate : 1f);
+        return CookTime.FirstDish(recipe.CookSeconds, SpeedRate, DurationMul);
     }
 
     public int PotCount => Pot.Sum(stack => stack.Count);
@@ -135,9 +138,10 @@ public sealed record Stove(
 /// <summary>
 /// The player's cooking: level, which recipes they have cooked, which they may cook, their food, and the open panel if
 /// any. MultiPotLevel is the cooking level from which one pot cooks several dishes at once (Config_GlobalSetting
-/// CookingMultiPot_UnlockLevel, 3 as shipped).
+/// CookingMultiPot_UnlockLevel, 3 as shipped). DifficultyQuality is what the run's difficulty adds to every quality roll
+/// (DifficultyExtraParams.CookQualityDelta, 0 on Standard).
 /// </summary>
-public sealed record Kitchen(Cookbook Book, int Level, IReadOnlyCollection<int> Cooked, IReadOnlyCollection<int> CraftUnlocked, IReadOnlyList<Stack> Stock, Stove? Stove, int MultiPotLevel = Kitchen.ShippedMultiPotLevel)
+public sealed record Kitchen(Cookbook Book, int Level, IReadOnlyCollection<int> Cooked, IReadOnlyCollection<int> CraftUnlocked, IReadOnlyList<Stack> Stock, Stove? Stove, int MultiPotLevel = Kitchen.ShippedMultiPotLevel, int DifficultyQuality = 0)
 {
     public const int ShippedMultiPotLevel = 3;
 

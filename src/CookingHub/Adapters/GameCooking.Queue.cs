@@ -61,7 +61,7 @@ internal sealed partial class GameCooking
             return false;
         }
 
-        var duration = CookTime.Pick(GameCookTime(game.Value.Config, game.Value.Role, furniture, items, cook, matched!), CookTime.FirstDish(recipe.CookTime, cook.SpeedRate));
+        var duration = CookTime.Pick(GameCookTime(game.Value.Config, game.Value.Role, furniture, items, cook, matched!), CookTime.FirstDish(recipe.CookTime, cook.SpeedRate, DifficultyExtraParams.CookDurationMul));
 
         furniture.OnCookingStart(new CookingStartData { RecipeIds = ids, CookDuration = duration });
 
@@ -161,7 +161,8 @@ internal sealed partial class GameCooking
                 cook.SpeedRate,
                 cook.HotPotCookTime,
                 null,
-                StackingUnits.IsPresent);
+                StackingUnits.IsPresent,
+                DifficultyExtraParams.CookDurationMul);
 
             idle.Add(new IdleStove(stove, furniture.InstanceId == openId, HasHeat(world, cook, cooking)));
         }

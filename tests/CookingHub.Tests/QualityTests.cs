@@ -77,4 +77,27 @@ public class QualityTests
         Assert.Equal(70, Rules.Floor(7));
         Assert.Equal(40, Rules.Floor(3));
     }
+
+    [Fact]
+    public void A_harder_difficulty_takes_its_points_off_every_roll()
+    {
+        // Same pot as the fresh exact recipe above, on a difficulty that takes 10 off: scores 35..100.
+        var plain = Quality.For(Rules, 2, Book.Recipes[PorkRice], new PotMix(false, 0, 0));
+        var harder = Quality.For(Rules, 2, Book.Recipes[PorkRice], new PotMix(false, 0, 0, -10));
+
+        Assert.Equal(10, harder.Bonus);
+        Assert.Equal(35, harder.Lowest);
+        Assert.Contains(harder.Parts, part => part is { Kind: PartKind.Difficulty, Value: -10 });
+        Assert.True(harder.Of(Tier.Perfect) < plain.Of(Tier.Perfect));
+        Assert.DoesNotContain(plain.Parts, part => part.Kind == PartKind.Difficulty);
+    }
+
+    [Fact]
+    public void The_difficulty_reaches_the_pot_odds_and_the_recipe_book_odds()
+    {
+        var kitchen = new FakeGame { Pot = { S(9, Rice, owner: Workbench), S(8, Pork, owner: Workbench) } }.Kitchen() with { DifficultyQuality = -10 };
+
+        Assert.Equal(-10, Advice.MixOf(kitchen, kitchen.Stove!).Difficulty);
+        Assert.Equal(10, Finder.PlainOdds(kitchen, Book.Recipes[PorkRice], 0)!.Bonus);
+    }
 }

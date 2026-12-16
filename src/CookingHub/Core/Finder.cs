@@ -74,7 +74,7 @@ public static class Finder
 
     /// <summary>The odds of a dish cooked from fresh food on this stove with nothing added, or null when it has none.</summary>
     public static Odds? PlainOdds(Kitchen kitchen, Recipe recipe, int stoveBonus) =>
-        recipe.HasOdds ? Quality.For(kitchen.Book.Rules, kitchen.Level, recipe, new PotMix(false, 0, stoveBonus)) : null;
+        recipe.HasOdds ? Quality.For(kitchen.Book.Rules, kitchen.Level, recipe, new PotMix(false, 0, stoveBonus, kitchen.DifficultyQuality)) : null;
 
     /// <summary>What a recipe wants, as item or type counts.</summary>
     public static IReadOnlyList<(int Id, int Want)> Wants(Recipe recipe) =>

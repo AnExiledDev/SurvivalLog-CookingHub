@@ -7,8 +7,16 @@ namespace CookingHub.Core;
 /// </summary>
 public static class CookTime
 {
-    /// <summary>The first dish's time over the stove's speed; a stove with no speed set cooks at normal speed.</summary>
-    public static float FirstDish(int recipeCookTime, float speedRate) => recipeCookTime / (speedRate > 0 ? speedRate : 1f);
+    /// <summary>
+    /// The first dish's time over the stove's speed, times the difficulty's cook time multiplier
+    /// (DifficultyExtraParams.CookDurationMul). A stove with no speed set cooks at normal speed.
+    /// </summary>
+    public static float FirstDish(int recipeCookTime, float speedRate, float durationMul = 1f) =>
+        recipeCookTime / (speedRate > 0 ? speedRate : 1f) * Multiplier(durationMul);
+
+    /// <summary>The difficulty's cook time multiplier, 1 when it is not a usable number.</summary>
+    public static float Multiplier(float durationMul) =>
+        durationMul > 0 && !float.IsNaN(durationMul) && !float.IsInfinity(durationMul) ? durationMul : 1f;
 
     /// <summary>The game's time when it gave a usable one, else the first dish's time.</summary>
     public static float Pick(float? gameTime, float firstDish) =>
