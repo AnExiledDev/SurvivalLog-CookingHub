@@ -421,17 +421,19 @@ function forecast(frame, recipeIds, cardClass) {
 }
 
 // The rest of the station screen: the recipe book panel (.right-panel inside #cookingSystem, as on the game's page,
-// holding #recipeSection with its title and one .book-item row per entry of
-// State.lastRecipes, as renderRecipeListFromData draws them), the action buttons with the game's Cook button, and the
-// fuel header. Presses of the Cook button are counted in cookPresses.
+// holding the book's title with the game's search, its dish filter row, and #recipeSection with one .book-item row per
+// entry of State.lastRecipes, as renderRecipeListFromData draws them), the action buttons with the game's Cook button,
+// and the fuel header. Presses of the Cook button are counted in cookPresses. With shownIds, the game's dish filter
+// lets through only those recipes, so only their rows are drawn.
 var cookPresses = 0;
 
-function stationParts(frame, recipes, isCooking) {
+function stationParts(frame, recipes, isCooking, shownIds) {
   var doc = frame.contentDocument;
   var screen = new FakeElement('div');
   var panel = new FakeElement('div');
   var section = new FakeElement('div');
   var title = new FakeElement('div');
+  var filters = new FakeElement('div');
   var list = new FakeElement('div');
   var actions = new FakeElement('div');
   var cook = new FakeElement('button');
@@ -441,8 +443,13 @@ function stationParts(frame, recipes, isCooking) {
   panel.className = 'panel right-panel';
   section.id = 'recipeSection';
   title.id = 'recipePanelTitle';
+  title.className = 'panel-title';
+  filters.id = 'dishFilterBox';
+  filters.className = 'dish-filter-box';
   list.id = 'recipeList';
   recipes.forEach(function (recipe) {
+    if (shownIds && shownIds.indexOf(recipe.recipeId) < 0) return;
+
     var row = new FakeElement('div');
     var body = new FakeElement('div');
     var name = new FakeElement('div');
@@ -452,14 +459,23 @@ function stationParts(frame, recipes, isCooking) {
     body.className = 'book-bd';
     name.className = 'book-nm';
     name.textContent = recipe.name;
+
+    if (recipe.craftLocked) {
+      var badge = new FakeElement('span');
+
+      badge.className = 'recipe-lock-badge';
+      name.appendChild(badge);
+    }
+
     state.className = recipe.status === 0 ? 'st-fill' : 'st-ready';
     body.appendChild(name);
     row.appendChild(body);
     row.appendChild(state);
     list.appendChild(row);
   });
-  section.appendChild(title);
   section.appendChild(list);
+  panel.appendChild(title);
+  panel.appendChild(filters);
   actions.className = 'action-buttons';
   cook.id = 'cookBtn';
   cook.click = function () { cookPresses++; };

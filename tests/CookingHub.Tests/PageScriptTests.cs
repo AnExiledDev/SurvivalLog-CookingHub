@@ -119,14 +119,16 @@ public class PageScriptTests
 
     private const string StationBook = "[{recipeId:1,name:'Pork Rice',status:0,variantCount:1},{recipeId:2,name:'Stir Fry',status:1,variantCount:1}]";
 
-    private static PageScript Station(FakeGame game, StationExtras? extras = null, bool isCooking = false, string book = StationBook, bool isShowingUnlearned = false)
+    /// <param name="gameShows">The recipes the game's dish filter lets through; null draws a row for every recipe.</param>
+    private static PageScript Station(FakeGame game, StationExtras? extras = null, bool isCooking = false, string book = StationBook, bool isShowingUnlearned = false, int[]? gameShows = null)
     {
         var kitchen = game.Kitchen();
         var page = new PageScript();
+        var shown = gameShows == null ? "null" : "[" + string.Join(",", gameShows) + "]";
 
         page.Catalog(CatalogView.Write(Book));
         page.OpenCooking();
-        page.Run($"stationParts(cookingFrame, {book}, {(isCooking ? "true" : "false")})");
+        page.Run($"stationParts(cookingFrame, {book}, {(isCooking ? "true" : "false")}, {shown})");
         page.Cooking(CookView.Overlay(kitchen, kitchen.Stove ?? throw new InvalidOperationException(), isShowingOdds: true, extras, isShowingUnlearned));
         page.Poll();
 
@@ -168,6 +170,52 @@ public class PageScriptTests
         Assert.Equal("none", page.Text(BookRow("Pork Rice") + ".style.display"));
         Assert.Equal("", page.Text(BookRow("Stir Fry") + ".style.display"));
         Assert.Equal("", page.Text(BookRow("Feast") + ".style.display"));
+    }
+
+    // The game's dish filter (a category, Favorites, Not made) draws rows only for some recipes, so a row is not the
+    // recipe at its position in State.lastRecipes.
+    [Fact]
+    public void A_book_row_shows_its_dish_when_the_game_draws_only_some_recipes()
+    {
+        var everyRow = Station(Stocked());
+        var someRows = Station(Stocked(), gameShows: new[] { StirFry });
+        var stirFry = everyRow.Text(Chips(BookRow("Stir Fry")));
+
+        Assert.NotEqual(everyRow.Text(Chips(BookRow("Pork Rice"))), stirFry);
+        Assert.Equal(1, Count(someRows, "cookingPage().querySelectorAll('.book-item')"));
+        Assert.Equal(stirFry, someRows.Text(Chips(BookRow("Stir Fry"))));
+        Assert.Equal(everyRow.Text(BookRow("Stir Fry") + ".querySelector('.ch-where').textContent"), someRows.Text(BookRow("Stir Fry") + ".querySelector('.ch-where').textContent"));
+    }
+
+    [Fact]
+    public void Searching_still_works_when_the_game_draws_only_some_recipes()
+    {
+        var page = Station(Stocked(), book: LockedBook, gameShows: new[] { StirFry, Feast });
+
+        page.Run("type(cookingPage().querySelector('.ch-search'), 'feast')");
+
+        Assert.Equal("none", page.Text(BookRow("Stir Fry") + ".style.display"));
+        Assert.Equal("", page.Text(BookRow("Feast") + ".style.display"));
+    }
+
+    private static string HiddenByBar(string id) => $"cookingPage().getElementById('{id}').classList.contains('ch-hidden')";
+
+    // One set of filters: the bar's search, chips and sorts stand in for the game's search and dish filter row while the
+    // bar shows, and the game's come back when it goes.
+    [Fact]
+    public void The_bar_hides_the_game_search_and_dish_filter_until_it_is_cleared()
+    {
+        var page = Station(Stocked());
+
+        Assert.Contains("#recipePanelTitle.ch-hidden,#dishFilterBox.ch-hidden{display:none!important}", page.Text("cookingPage().getElementById('ch-station-style').textContent"));
+        Assert.True(page.Is(HiddenByBar("recipePanelTitle")));
+        Assert.True(page.Is(HiddenByBar("dishFilterBox")));
+
+        page.Cooking(CookView.NoOverlay());
+        page.Poll();
+
+        Assert.False(page.Is(HiddenByBar("recipePanelTitle")));
+        Assert.False(page.Is(HiddenByBar("dishFilterBox")));
     }
 
     private static string SortChip(string word) => $"cookingPage().querySelector('.ch-sorts').querySelectorAll('.ch-chip').filter(function (c) {{ return c.textContent === '{word}'; }})[0]";

@@ -213,6 +213,7 @@
     '.cooking-system{min-height:780px!important}.recipe-section{min-height:300px!important}.prediction-list{height:min(300px,max(120px,calc(100vh - 740px)))!important;max-height:none!important}',
     '.action-buttons>button{flex:1 1 0;min-width:0}.action-buttons>.ch-btn2{flex:0 0 auto}',
     '.ch-bar{flex-shrink:0}',
+    '#recipePanelTitle.ch-hidden,#dishFilterBox.ch-hidden{display:none!important}',
     '.ch-tabs{display:flex;gap:6px;margin-bottom:8px}',
     '.ch-tab{flex:1 1 auto;text-align:center;padding:6px 4px;font-size:13px;border-radius:6px;cursor:pointer;color:var(--text-dark);background:rgba(25,20,18,.85);border:1px solid rgba(255,255,255,.1);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}',
     '.ch-tab:hover{color:var(--text-main);border-color:rgba(251,176,52,.4)}',
@@ -272,6 +273,10 @@
   var STATION_SORTS = [['none', 'sNone'], [0, 'sSatiety'], [2, 'sStamina'], [1, 'sMorale'], [3, 'sHealth'], [4, 'sVitality'], ['quality', 'sQuality']];
   // Marks everything drawn on the cooking screen, so it can all be taken off again.
   var OURS = 'ch-st';
+  // The game's book title, which holds its search, and its dish filter row: hidden with HIDDEN while the bar shows.
+  // A class apart from OURS, so clearing the screen never removes them.
+  var GAME_FILTER_IDS = ['recipePanelTitle', 'dishFilterBox'];
+  var HIDDEN = 'ch-hidden';
   // The stats a card shows, in the sort chips' order: an index into gives, its name and a 12px icon (a bowl, a bolt,
   // a face, a cross, a heart).
   var GIVES_SHOWN = [
@@ -303,7 +308,7 @@
 
     if (section && list) {
       sizeBook(doc, win, section.parentNode);
-      hideBookTitle(doc);
+      hideGameFilters(doc, true);
       drawBar(doc, section, list);
       drawBookRows(doc, win, list);
       drawView(doc, section, win);
@@ -324,6 +329,7 @@
     doc.querySelectorAll('.' + OURS).forEach(function (node) { node.remove(); });
     doc.__chHover = null;
     hideOwnTip(doc);
+    hideGameFilters(doc, false);
 
     var list = doc.getElementById('recipeList');
 
@@ -338,11 +344,16 @@
     });
   }
 
-  // The tabs stand where the book's title was; hot pot mode hides the whole book, title included, on its own.
-  function hideBookTitle(doc) {
-    var title = doc.getElementById('recipePanelTitle');
+  // The bar stands where the book's title and the game's dish filter were. Its search, chips and sorts work on every
+  // tab and its search also finds where the food is kept, while the game's search, categories and favorites only work
+  // on the game's list, so showing both would give the player two filter rows. The game sets their display on
+  // every redraw, so a class whose rule wins over it hides them, and taking the class off gives them back.
+  function hideGameFilters(doc, isHidden) {
+    GAME_FILTER_IDS.forEach(function (id) {
+      var node = doc.getElementById(id);
 
-    if (title && !(overlay.stove && overlay.stove.hotPot)) setStyle(title, 'display', 'none');
+      if (node) node.classList.toggle(HIDDEN, isHidden);
+    });
   }
 
   function stationKey() {
@@ -536,8 +547,8 @@
 
   // ---------- the game's recipe book rows ----------
 
-  // The game draws one row per entry of State.lastRecipes, in order, with an open group's variants between rows, so
-  // rows are matched to recipes by counting rows, never by position among all children.
+  // The game draws a row for each entry of State.lastRecipes its dish filter lets through, in order, with an open
+  // group's variants between rows. So each row is matched to its recipe by what the row shows, never by position.
   // The book is drawn again only when the overlay, a choice, the catalog, the game's recipes or its rows changed.
   var bookDrawn = { list: null, recipes: null, key: '', children: [] };
   var NO_RECIPES = [];
@@ -559,14 +570,16 @@
     setStyle(list, 'flexDirection', isSorted ? 'column' : '');
     list.classList.toggle('ch-sorted', isSorted);
 
-    if (rows.length !== recipes.length) return;
+    var rowRecipes = recipesOfRows(rows, recipes);
 
-    // Sorting moves rows by flex order, never in the page, so the game's row counting still holds.
+    if (!rowRecipes) return;
+
+    // Sorting moves rows by flex order, never in the page, so the game's row order still holds.
     var order = rows.map(function (row, i) { return i; });
 
     if (isSorted) {
       order.sort(function (a, b) {
-        return sortValue(byId[recipes[b].recipeId]) - sortValue(byId[recipes[a].recipeId]) || a - b;
+        return sortValue(byId[rowRecipes[b].recipeId]) - sortValue(byId[rowRecipes[a].recipeId]) || a - b;
       });
     }
 
@@ -575,7 +588,7 @@
     order.forEach(function (rowIndex, n) { place[rowIndex] = n; });
 
     rows.forEach(function (row, i) {
-      var recipe = recipes[i];
+      var recipe = rowRecipes[i];
       var dish = byId[recipe.recipeId];
       var isShown = matchesFilter(recipe, dish) && matchesSearch(recipe.name + ' ' + (recipe.costText || ''), dish);
       var variants = row.nextSibling;
@@ -590,6 +603,31 @@
         setStyle(variants, 'order', isSorted ? String(2 * place[i] + 1) : '');
       }
     });
+  }
+
+  // The recipe each row was drawn for: the next one in order with the row's name and lock. Null when a row matches
+  // none, as while the page and State.lastRecipes disagree, and the rows are then left as the game drew them.
+  function recipesOfRows(rows, recipes) {
+    var matched = [];
+    var next = 0;
+
+    for (var i = 0; i < rows.length; i++) {
+      while (next < recipes.length && !isRowOf(rows[i], recipes[next])) next++;
+
+      if (next === recipes.length) return null;
+
+      matched.push(recipes[next++]);
+    }
+
+    return matched;
+  }
+
+  // The game writes a recipe's name in the row's .book-nm, plus a lock badge when the cook can't make it yet.
+  function isRowOf(row, recipe) {
+    var name = row.querySelector('.book-nm');
+    var isLocked = !!row.querySelector('.recipe-lock-badge');
+
+    return !!name && name.textContent === String(recipe.name) && isLocked === !!recipe.craftLocked;
   }
 
   function sameChildren(node, before) {

@@ -4,6 +4,8 @@
 
 - Made for Survival Log 1.2.24311.
 - Cook times and the odds now count the run's difficulty, which can make cooking slower and take points off the quality roll.
+- Fixed: after you pick a category, Favorites or Not made in the recipe book, the dishes keep Cooking Hub's odds, Load buttons, filters and sorting.
+- The recipe book shows one search box and one row of filters again. The game's new search and category row are hidden while Cooking Hub's tabs show.
 
 ## 0.9.9
 
