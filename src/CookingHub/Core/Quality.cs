@@ -96,6 +96,10 @@ public static class Quality
         return (int)Math.Round((double)sum, MidpointRounding.ToEven);
     }
 
+    /// <summary>
+    /// The bonuses that change the roll. One worth 0 is left out, so the odds never list "All ingredients fresh 0".
+    /// Since game 1.2 fresh food and an exact recipe add nothing (CookingQuality_FreshBonus and ExactMatchBonus are 0).
+    /// </summary>
     private static List<Part> Parts(QualityRules rules, Recipe recipe, PotMix mix)
     {
         var parts = new List<Part> { mix.HasSpoiled ? new Part(PartKind.Rotten, rules.Rotten) : new Part(PartKind.Fresh, rules.Fresh) };
@@ -105,7 +109,7 @@ public static class Quality
         if (mix.StoveBonus != 0) parts.Add(new Part(PartKind.Stove, mix.StoveBonus));
         if (mix.Difficulty != 0) parts.Add(new Part(PartKind.Difficulty, mix.Difficulty));
 
-        return parts;
+        return parts.Where(part => part.Value != 0).ToList();
     }
 
     private static int Score(int roll, int bonus) => Math.Clamp(roll + bonus, 0, Top);

@@ -49,8 +49,8 @@ public sealed record QualityRules(int Fresh, int Rotten, float SeasoningFirst, f
 {
     public const int SeasoningType = 8;
 
-    /// <summary>The values the game ships with, for tests and as the fallback when a table row is missing.</summary>
-    public static readonly QualityRules Shipped = new(10, -20, 18f, 0.5f, 10, new Dictionary<int, int> { [0] = 0, [1] = 10, [2] = 25, [3] = 40, [4] = 55, [5] = 70 });
+    /// <summary>The values game 1.2 ships with, the fallback when a table row is missing.</summary>
+    public static readonly QualityRules Shipped = new(0, -30, 18f, 0.5f, 0, new Dictionary<int, int> { [0] = 0, [1] = 10, [2] = 25, [3] = 40, [4] = 55, [5] = 70 });
 
     public int Floor(int level) => Floors.TryGetValue(level, out var floor) ? floor : Floors.Where(pair => pair.Key <= level).Select(pair => pair.Value).DefaultIfEmpty(0).Max();
 }
@@ -116,16 +116,19 @@ public sealed record Stove(
     private const int DefaultHotPotSeconds = 3600;
 
     /// <summary>
-    /// How long a recipe cooks on this stove in game seconds (Furniture.StartCooking): a hot pot takes a fixed time,
-    /// anything else the recipe's time divided by the stove's speed. Both are times the difficulty's cook time
-    /// multiplier (Reducer_Web_Cooking.RA_StartCook and Furniture.StartHotPotCooking).
+    /// How long a pot of these dishes cooks on this stove in game seconds (Reducer_Web_Cooking.CalcCookDuration): a hot
+    /// pot takes a fixed time, anything else every dish's time added up and divided by the stove's speed. Both are times
+    /// the difficulty's cook time multiplier.
     /// </summary>
-    public double CookSeconds(Recipe recipe)
+    public double CookSeconds(IEnumerable<Recipe> dishes)
     {
         if (IsHotPot) return (HotPotSeconds > 0 ? HotPotSeconds : DefaultHotPotSeconds) * (double)CookTime.Multiplier(DurationMul);
 
-        return CookTime.FirstDish(recipe.CookSeconds, SpeedRate, DurationMul);
+        return CookTime.AllDishes(dishes.Select(dish => dish.CookSeconds), SpeedRate, DurationMul);
     }
+
+    /// <summary>How long a pot of one dish cooks on this stove in game seconds.</summary>
+    public double CookSeconds(Recipe recipe) => CookSeconds(new[] { recipe });
 
     public int PotCount => Pot.Sum(stack => stack.Count);
 

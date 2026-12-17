@@ -52,16 +52,19 @@ internal sealed partial class GameCooking
         foreach (var id in recipeIds) ids.Add(id);
 
         var matched = cook == null ? null : furniture.ValidateClientRecipeIds(ids, items.GetItemDataList(furnitureId), cook);
-        var recipe = matched is { Count: > 0 } ? RecipeRow(config, matched[0]) : null;
 
-        if (cook == null || recipe == null)
+        if (cook == null || matched is not { Count: > 0 } || RecipeRow(config, matched[0]) == null)
         {
             _log($"stove {furnitureId} was not started: its pot is none of recipes {string.Join(",", recipeIds)}");
 
             return false;
         }
 
-        var duration = CookTime.Pick(GameCookTime(game.Value.Config, game.Value.Role, furniture, items, cook, matched!), CookTime.FirstDish(recipe.CookTime, cook.SpeedRate, DifficultyExtraParams.CookDurationMul));
+        var dishTimes = new List<int>();
+
+        for (var i = 0; i < matched.Count; i++) dishTimes.Add(RecipeRow(config, matched[i])?.CookTime ?? CookTime.MissingDishSeconds);
+
+        var duration = CookTime.Pick(GameCookTime(game.Value.Config, game.Value.Role, furniture, items, cook, matched), CookTime.AllDishes(dishTimes, cook.SpeedRate, DifficultyExtraParams.CookDurationMul));
 
         furniture.OnCookingStart(new CookingStartData { RecipeIds = ids, CookDuration = duration });
 
@@ -72,7 +75,7 @@ internal sealed partial class GameCooking
     /// The time the screen's Cook button would give this pot (Reducer_Web_Cooking.CalcCookDuration). The game times a pot
     /// from its own plan of the bench, so the plan is made the way the screen makes it: a stand-in cooking screen state
     /// holds the pot's food, the player's cooking level and dish mode, and the stove's recipes. Null when the plan is not
-    /// the dishes being started, or the game could not be asked; the pot then cooks for its first dish's time.
+    /// the dishes being started, or the game could not be asked; the pot then cooks for all of its dishes' times added up.
     /// </summary>
     private float? GameCookTime(ConfigManager config, LeadingRole role, Furniture furniture, ItemManager items, Config_FurnitureCook cook, Il2CppSystem.Collections.Generic.List<int> starting)
     {
@@ -113,7 +116,7 @@ internal sealed partial class GameCooking
 
             if (planned.Count == 0 || !planned.OrderBy(id => id).SequenceEqual(started.OrderBy(id => id)))
             {
-                _log($"stove {furniture.InstanceId} cooks for its first dish's time: the game plans recipes {string.Join(",", planned)} for a pot of {string.Join(",", started)}");
+                _log($"stove {furniture.InstanceId} cooks for its dishes' times added up: the game plans recipes {string.Join(",", planned)} for a pot of {string.Join(",", started)}");
 
                 return null;
             }

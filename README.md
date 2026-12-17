@@ -13,7 +13,7 @@ Open any stove, juicer, microwave, oven or coffee machine and its cooking screen
 - **Top up from storage**: fills the free fuel slots with the fuel the stove already burns, from your bag and storages. Put the first fuel in by hand so the mod knows which kind.
 - **Put dishes away** (setting `PutDishesAway`, off by default): a finished dish moves out of the stove into the home storage whose tags want it, the way Storage Hub puts items away. When a pot cooks several dishes, each one is put away. A dish no storage has room for stays in the stove, and a warning names the full storage. Cooking Hub tries again every 30 seconds, and that stove's queue waits until the dish is out. Each dish put away shows a toast.
 - **Not learned tab** (setting `ShowUnlearnedRecipes`, off by default): lists the recipes this stove can cook that your recipe book doesn't show yet, with the food you have for each, what's missing, and the cooking level the recipe shows up at. Load and Queue work on the ones you have the ingredients for. Cooking one teaches it. Cook now marks these dishes "not learned". With the setting off, the mod lists only the recipes the game shows.
-- **Odds on the cooking screen**: under each dish in the game's dish preview, Cooking Hub shows the chance of a Failed, Average, Good and Perfect result, and why: your cooking level's roll, fresh or spoiled food, seasonings, an exact recipe, the stove and the difficulty. It also shows the worst result a roll can give.
+- **Odds on the cooking screen**: under each dish in the game's dish preview, Cooking Hub shows the chance of a Failed, Average, Good and Perfect result, and why: your cooking level's roll, spoiled food, seasonings, the stove and the difficulty. It also shows the worst result a roll can give.
 - **What would help**: buttons under the dish preview add a seasoning you have, or swap a spoiled ingredient in the pot for a fresh one. Each button shows how much it adds to the Perfect chance.
 
 Cooking Hub adds nothing to your save and does not edit game files. You can remove it at any time.
@@ -22,7 +22,7 @@ Cooking Hub does everything ProjectCook's dish preview does, so use one or the o
 
 ## Requirements
 
-- Survival Log 1.2.24311. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24330. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Stacking](https://www.nexusmods.com/survivallog/mods/74). Cooking Hub loads food Stacking made stackable one unit at a time, the way Stacking wants it. Without Stacking, nothing changes.
 - Optional: [Machine Speed](https://www.nexusmods.com/survivallog/mods/83). When it makes cooking faster, the cook time Cooking Hub shows on the cooking screen is the faster time. Without Machine Speed, nothing changes.

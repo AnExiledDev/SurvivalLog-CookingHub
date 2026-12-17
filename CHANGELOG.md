@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.11
+
+- Made for Survival Log 1.2.24330.
+- The odds no longer list fresh food or an exact recipe. Since 1.2 they don't change the quality roll.
+- The cook time on the cooking screen adds up every dish in the pot, as the game does since 1.2.
+
 ## 0.9.10
 
 - Made for Survival Log 1.2.24311.

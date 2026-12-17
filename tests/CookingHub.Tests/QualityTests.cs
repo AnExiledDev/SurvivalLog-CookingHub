@@ -7,7 +7,7 @@ namespace CookingHub.Tests;
 /// <summary>The game's quality roll, counted: every roll from the level's floor to 100 is equally likely.</summary>
 public class QualityTests
 {
-    private static readonly QualityRules Rules = QualityRules.Shipped;
+    private static readonly QualityRules Rules = RulesWithFreshAndExact;
 
     [Fact]
     public void A_fresh_exact_recipe_adds_both_bonuses_to_every_roll()
@@ -99,5 +99,34 @@ public class QualityTests
 
         Assert.Equal(-10, Advice.MixOf(kitchen, kitchen.Stove!).Difficulty);
         Assert.Equal(10, Finder.PlainOdds(kitchen, Book.Recipes[PorkRice], 0)!.Bonus);
+    }
+
+    [Fact]
+    public void On_the_1_2_rules_fresh_food_and_an_exact_recipe_add_nothing_and_show_no_line()
+    {
+        // Game 1.2 sets the fresh and exact bonuses to 0. Level 2 rolls 25..100 (76 rolls) and keeps them as they are.
+        var odds = Quality.For(QualityRules.Shipped, 2, Book.Recipes[PorkRice], new PotMix(false, 0, 0));
+
+        Assert.Empty(odds.Parts);
+        Assert.Equal(0, odds.Bonus);
+        Assert.Equal(25, odds.Lowest);
+        Assert.Equal(11 / 76.0, odds.Of(Tier.Perfect), 6);
+        Assert.Equal(30 / 76.0, odds.Of(Tier.Good), 6);
+        Assert.Equal(30 / 76.0, odds.Of(Tier.Normal), 6);
+        Assert.Equal(5 / 76.0, odds.Of(Tier.Fail), 6);
+    }
+
+    [Fact]
+    public void On_the_1_2_rules_spoiled_food_takes_30_off()
+    {
+        // Scores 0..70: rolls 25..59 fail, 60..89 make Normal, 90..100 make Good.
+        var odds = Quality.For(QualityRules.Shipped, 2, Book.Recipes[StirFry], new PotMix(true, 0, 0));
+
+        Assert.Equal(new[] { new Part(PartKind.Rotten, -30) }, odds.Parts);
+        Assert.Equal(0, odds.Lowest);
+        Assert.Equal(35 / 76.0, odds.Of(Tier.Fail), 6);
+        Assert.Equal(30 / 76.0, odds.Of(Tier.Normal), 6);
+        Assert.Equal(11 / 76.0, odds.Of(Tier.Good), 6);
+        Assert.Equal(0, odds.Of(Tier.Perfect));
     }
 }

@@ -85,4 +85,28 @@ public class CookSpeedupTests
 
         Assert.Equal(2700, hotPot.CookSeconds(kitchen.Book.Recipes[PorkRice]));
     }
+
+    [Fact]
+    public void A_pot_of_several_dishes_shows_all_their_times_added_up()
+    {
+        // Since game 1.2 a pot cooks for every dish's time, not just the first one's.
+        var game = new FakeGame { Pot = { S(9, Rice, owner: Workbench), S(8, Pork, owner: Workbench), S(7, Wheat, owner: Workbench), S(6, Pork, owner: Workbench) } };
+
+        game.Forecasts.Add(new Forecast(PorkRice, true, true));
+        game.Forecasts.Add(new Forecast(StirFry, false, true));
+
+        var kitchen = game.Kitchen();
+        var oneDish = kitchen.Stove!.CookSeconds(kitchen.Book.Recipes[PorkRice]);
+
+        Assert.Equal(Math.Round(oneDish * 2), ShownCookSeconds(kitchen, 1f));
+    }
+
+    [Fact]
+    public void A_hot_pot_takes_its_fixed_time_however_many_dishes_it_holds()
+    {
+        var kitchen = PotOfPorkRice();
+        var hotPot = kitchen.Stove! with { IsHotPot = true, HotPotSeconds = 1800 };
+
+        Assert.Equal(1800, hotPot.CookSeconds(new[] { kitchen.Book.Recipes[PorkRice], kitchen.Book.Recipes[StirFry] }));
+    }
 }

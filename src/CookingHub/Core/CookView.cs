@@ -101,14 +101,18 @@ public static class CookView
     public static string NoOverlay() => Json.Object(json => json.WriteBoolean("show", false));
 
     /// <summary>
-    /// The open stove's name, speed and quality bonus, how long the forecast dish takes on it once a speedup from another
-    /// mod is counted, and its fuel: free slots, total slots, how many units of its fuel the player has, and whether it
-    /// has burned any yet (known), since a top up only adds kinds it already burns.
+    /// The open stove's name, speed and quality bonus, how long the forecast dishes take on it once a speedup from
+    /// another mod is counted (since game 1.2 a pot of several dishes cooks for all their times added up), and its fuel:
+    /// free slots, total slots, how many units of its fuel the player has, and whether it has burned any yet (known),
+    /// since a top up only adds kinds it already burns.
     /// </summary>
     private static void WriteStation(Utf8JsonWriter json, Kitchen kitchen, Stove stove, float cookSpeedup)
     {
-        var main = stove.Forecasts.FirstOrDefault(forecast => forecast.RecipeId != Recipe.DarkFood);
-        var recipe = main != null && kitchen.Book.Recipes.TryGetValue(main.RecipeId, out var found) ? found : null;
+        var dishes = stove.Forecasts
+            .Where(forecast => forecast.RecipeId != Recipe.DarkFood)
+            .Select(forecast => kitchen.Book.Recipes.TryGetValue(forecast.RecipeId, out var found) ? found : null)
+            .OfType<Recipe>()
+            .ToList();
 
         json.WriteStartObject("stove");
         json.WriteString("name", stove.Name);
@@ -116,7 +120,7 @@ public static class CookView
         json.WriteNumber("bonus", stove.QualityBonus);
         json.WriteBoolean("hotPot", stove.IsHotPot);
 
-        if (recipe != null) json.WriteNumber("cookSecs", Math.Round(stove.CookSeconds(recipe) / cookSpeedup));
+        if (dishes.Count > 0) json.WriteNumber("cookSecs", Math.Round(stove.CookSeconds(dishes) / cookSpeedup));
         else json.WriteNull("cookSecs");
 
         if (stove.Fuel is { } fuel)

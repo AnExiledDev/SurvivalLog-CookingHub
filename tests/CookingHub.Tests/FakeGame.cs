@@ -42,6 +42,12 @@ internal sealed class FakeGame : ICookGame
 
     public static readonly IReadOnlyList<int> Map = new[] { 0, 30, 60, 90 };
 
+    /// <summary>
+    /// The quality bonuses the game had before 1.2: fresh food and an exact recipe each add 10, spoiled food takes 20.
+    /// Most tests use them, so every kind of bonus shows up in the odds.
+    /// </summary>
+    public static readonly QualityRules RulesWithFreshAndExact = QualityRules.Shipped with { Fresh = 10, Rotten = -20, Exact = 10 };
+
     public static readonly Cookbook Book = new(
         new Dictionary<int, Item>
         {
@@ -64,7 +70,7 @@ internal sealed class FakeGame : ICookGame
             [Recipe.DarkFood] = R(Recipe.DarkFood, "Dark Food", specific: new[] { Rice }, craftLevel: 1),
         },
         new[] { new FoodType(Grain, "Grain", null), new FoodType(Meat, "Meat", null), new FoodType(Seasoning, "Seasoning", null) },
-        QualityRules.Shipped);
+        RulesWithFreshAndExact);
 
     public int Level { get; set; } = 2;
 

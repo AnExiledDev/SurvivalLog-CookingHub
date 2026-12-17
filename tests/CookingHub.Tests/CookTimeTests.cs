@@ -6,7 +6,7 @@ namespace CookingHub.Tests;
 /// <summary>
 /// A pot the queue starts with the screen closed must cook as long as the game's Cook button would make it: in Individual
 /// mode a pot of repeated dishes takes longer than its first dish. When the game's rule cannot be asked, the pot still
-/// starts, for its first dish's time.
+/// starts, for all of its dishes' times added up.
 /// </summary>
 public class CookTimeTests
 {
@@ -58,5 +58,13 @@ public class CookTimeTests
     public void A_multiplier_that_is_not_a_usable_number_leaves_the_time_alone(float durationMul)
     {
         Assert.Equal(15f, CookTime.FirstDish(30, 2f, durationMul));
+    }
+
+    [Fact]
+    public void Without_the_games_time_a_pot_of_several_dishes_cooks_for_all_of_them()
+    {
+        // Since game 1.2 the times add up: 30 + 45 at speed 1.5 is 50, and 75 on a run that cooks 1.5 times slower.
+        Assert.Equal(50f, CookTime.Pick(null, CookTime.AllDishes(new[] { 30, 45 }, 1.5f)));
+        Assert.Equal(75f, CookTime.AllDishes(new[] { 30, 45 }, 1.5f, 1.5f));
     }
 }
