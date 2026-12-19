@@ -1,17 +1,18 @@
 Title: Cooking Hub (BepInEx mod)
 Preview: images/cooking-hub-steam.png
-Required items: Exiled's Toolkit (3857695440). SteamCMD cannot set it; add it on the item page.
+Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
+[img]https://sldb.core-directive.com/media/steam/languages.png?v=1[/img]
 
 [h2]Before you subscribe[/h2]
 [list]
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
-[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.19.0 or later. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] is optional, and lets you change the settings in game. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857783010]Stacking[/url], food goes in the pot one at a time. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857806228]Machine Speed[/url], the cook time shown is the faster one.[/*]
+[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.19.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857783010]Stacking[/url], food goes in the pot one at a time. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857806228]Machine Speed[/url], the cook time shown is the faster one.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
-[*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later, subscribing installs this mod and unsubscribing removes it. Without it, you install it by hand, and the guide shows how.[/*]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe.[/*]
 [*]Made for Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
 [/list]
 
@@ -43,9 +44,9 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\cooking-hub.log.
 [h2]简体中文[/h2]
 [list]
 [*]这是一个 BepInEx 模组。请先按[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
-[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.19.0 或更高版本。[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 可选，装了可以在游戏里修改设置。装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857783010]Stacking[/url] 时，食材会一份一份放入锅中。装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857806228]Machine Speed[/url] 时，显示的烹饪时间就是加快后的时间。[/*]
+[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.19.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857783010]Stacking[/url] 时，食材会一份一份放入锅中。装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857806228]Machine Speed[/url] 时，显示的烹饪时间就是加快后的时间。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
-[*]游戏里装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本时，订阅会自动安装本模组，取消订阅会自动移除。没装的话需要手动安装，教程里有做法。[/*]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。[/*]
 [*]适用于 Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
