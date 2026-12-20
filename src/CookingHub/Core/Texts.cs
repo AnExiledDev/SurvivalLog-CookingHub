@@ -125,4 +125,7 @@ public static class Texts
         ("topUp", new("Top up from storage ({0})", "从储物补充（{0}）")),
         ("whyLevel", new("Cooking level {0}: rolls {1}-100", "烹饪等级 {0}：掷点 {1}-100")),
     };
+
+    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slcookinghubWords", Page);
 }

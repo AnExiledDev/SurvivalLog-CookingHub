@@ -28,7 +28,7 @@ internal sealed class CookPage
         // resending the whole table with every call was most of what each refresh cost the web view.
         _page = new WebPage(typeof(CookPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
-            Words = PageWords.Script,
+            Words = Texts.Words.Script,
         };
     }
 

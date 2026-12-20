@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace CookingHub.Core;
 
@@ -147,7 +148,7 @@ public static class QueueCook
 
     /// <summary>The dishes as one name: "Watermelon Juice x3", or several names in queue order.</summary>
     public static string Names(IReadOnlyList<Recipe> recipes, bool isChinese) =>
-        string.Join(isChinese ? "\u3001" : ", ", recipes.GroupBy(recipe => recipe.Id).Select(group => group.Count() > 1 ? $"{group.First().Name} x{group.Count()}" : group.First().Name));
+        JoinTexts.List(isChinese, recipes.GroupBy(recipe => recipe.Id).Select(group => group.Count() > 1 ? $"{group.First().Name} x{group.Count()}" : group.First().Name));
 
     /// <summary>The checks Load makes, and the game's: the dish is learned, the stove cooks it, and its food fits the pot.</summary>
     private static bool CanCook(Kitchen kitchen, Stove stove, Recipe recipe, IReadOnlyList<Take> takes) =>
