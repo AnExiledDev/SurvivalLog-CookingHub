@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.14
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- In Chinese, the lists of where your food is and what a dish is missing use the Chinese list comma, and a pantry card's spoiled count follows a Chinese comma.
+
 ## 0.9.13
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.

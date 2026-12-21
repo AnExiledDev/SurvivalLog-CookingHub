@@ -135,10 +135,10 @@ public class PageScriptTests
     private const string StationBook = "[{recipeId:1,name:'Pork Rice',status:0,variantCount:1},{recipeId:2,name:'Stir Fry',status:1,variantCount:1}]";
 
     /// <param name="gameShows">The recipes the game's dish filter lets through; null draws a row for every recipe.</param>
-    private static PageScript Station(FakeGame game, StationExtras? extras = null, bool isCooking = false, string book = StationBook, bool isShowingUnlearned = false, int[]? gameShows = null)
+    private static PageScript Station(FakeGame game, StationExtras? extras = null, bool isCooking = false, string book = StationBook, bool isShowingUnlearned = false, int[]? gameShows = null, bool isChinese = false)
     {
         var kitchen = game.Kitchen();
-        var page = new PageScript();
+        var page = new PageScript(isChinese: isChinese);
         var shown = gameShows == null ? "null" : "[" + string.Join(",", gameShows) + "]";
 
         page.Catalog(CatalogView.Write(Book));
@@ -261,6 +261,26 @@ public class PageScriptTests
         page.Click(SortChip("Stamina"));
 
         Assert.StartsWith("Stir Fry", page.Text("cookingPage().querySelector('.ch-view').querySelectorAll('.book-nm')[0].textContent"));
+    }
+
+    /// <summary>
+    /// Chinese puts 、 between list items and ， between two parts of a line, so the pantry joins them with the words
+    /// for the game's language.
+    /// </summary>
+    [Theory]
+    [InlineData(false, "Rice x3, 1 spoiled", "Bag, Chest")]
+    [InlineData(true, "Rice x3\uff0c1 \u4efd\u5df2\u53d8\u8d28", "Bag\u3001Chest")]
+    public void The_pantry_joins_its_lists_the_way_the_game_language_does(bool isChinese, string amount, string places)
+    {
+        var game = new FakeGame { Stock = { S(1, Rice, 2), S(2, Rice, 1, isSpoiled: true, owner: Chest) } };
+        var page = Station(game, isChinese: isChinese);
+
+        page.Click(StationTab(Texts.Page.Single(word => word.Key == "tabPantry").Phrase.Pick(isChinese)));
+
+        var row = page.Text(ViewRow("Rice") + ".textContent");
+
+        Assert.Contains(amount, row);
+        Assert.Contains(places, row);
     }
 
     [Fact]

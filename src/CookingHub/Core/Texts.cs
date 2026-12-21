@@ -75,6 +75,8 @@ public static class Texts
         ("sQuality", new("Quality", "品质")),
         ("anyType", new("any {0}", "任意{0}")),
         ("pSpoiled", new("{0} spoiled", "{0} 份已变质")),
+        ("listComma", JoinTexts.ListComma),
+        ("clause", new("{0}, {1}", "{0}，{1}")),
         ("pKeeps", new("Keeps", "不会变质")),
         ("pEmpty", new("You have no food to cook with.", "你没有可用于烹饪的食材。")),
         ("hours", new("{0} h", "{0} 小时")),
@@ -124,12 +126,12 @@ public static class Texts
         ("whyLevel", new("Cooking level {0}: rolls {1}-100", "烹饪等级 {0}：掷点 {1}-100")),
     };
 
-    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
     /// <summary>The page's counts, sent as "name.one" and "name". {0} is the count.</summary>
     public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new (string, Counted)[]
     {
         ("partSeason", new(new("{0} seasoning", "{0} 种调味料"), new("{0} seasonings", "{0} 种调味料"))),
     };
 
+    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
     public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slcookinghubWords", Page, PageCounts);
 }

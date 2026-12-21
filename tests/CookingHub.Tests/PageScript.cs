@@ -19,13 +19,14 @@ internal sealed class PageScript
     /// The game runs the Toolkit's script first, or with false Cooking Hub's first; then the Toolkit's runs only at
     /// <see cref="LoadToolkit"/>.
     /// </param>
-    public PageScript(bool isToolkitFirst = true)
+    /// <param name="isChinese">The game is in Chinese, so the plugin sends the Chinese words.</param>
+    public PageScript(bool isToolkitFirst = true, bool isChinese = false)
     {
         _engine.Execute(Resource("CookingHub.Tests.FakePage.js"));
 
         // The plugin sends the Toolkit's text.js along with page.js, so it is there whichever loads first.
         _engine.Execute(Resource("ExiledToolkit.text.js"));
-        _engine.Execute(Texts.Words.Script(isChinese: false));
+        _engine.Execute(Texts.Words.Script(isChinese));
 
         if (isToolkitFirst) _engine.Execute(Resource("ExiledToolkit.api.js"));
 

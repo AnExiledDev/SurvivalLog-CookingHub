@@ -769,9 +769,9 @@
   function whereLine(doc, dish) {
     var missing = dish.missing || [];
 
-    if (missing.length) return make(doc, 'div', 'ch-where ch-miss ' + OURS, say('missing', missing.map(needName).join(', ')));
+    if (missing.length) return make(doc, 'div', 'ch-where ch-miss ' + OURS, say('missing', missing.map(needName).join(say('listComma'))));
 
-    return make(doc, 'div', 'ch-where ' + OURS, (dish.places || []).join(', '));
+    return make(doc, 'div', 'ch-where ' + OURS, (dish.places || []).join(say('listComma')));
   }
 
   function needName(need) {
@@ -975,8 +975,9 @@
     shelves.forEach(function (s) {
       add('s' + JSON.stringify(s), function () {
         var item = itemOf(s.item);
-        var name = item.name + ' x' + s.count + (s.spoiled > 0 ? ', ' + say('pSpoiled', s.spoiled) : '');
-        var row = viewRow(doc, item, name, make(doc, 'div', 'book-cost', (s.places || []).join(', ')), s.count > 0 ? 'fillable' : 'insuff');
+        var amount = item.name + ' x' + s.count;
+        var name = s.spoiled > 0 ? say('clause', amount, say('pSpoiled', s.spoiled)) : amount;
+        var row = viewRow(doc, item, name, make(doc, 'div', 'book-cost', (s.places || []).join(say('listComma'))), s.count > 0 ? 'fillable' : 'insuff');
 
         addGives(doc, row.children[1], item.gives);
         tagForInfoPack(row, item.id);
