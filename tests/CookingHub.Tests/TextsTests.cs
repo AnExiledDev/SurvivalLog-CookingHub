@@ -11,7 +11,8 @@ public class TextsTests
 {
     private static IEnumerable<Phrase> AllPhrases() =>
         typeof(Texts).GetFields(BindingFlags.Public | BindingFlags.Static).Select(field => field.GetValue(null)).OfType<Phrase>()
-            .Concat(Texts.Page.Select(word => word.Phrase));
+            .Concat(Texts.Page.Select(word => word.Phrase))
+            .Concat(Texts.PageCounts.SelectMany(count => new[] { count.Counted.One, count.Counted.Many }));
 
     private static string PageScriptText()
     {
@@ -48,7 +49,9 @@ public class TextsTests
     [Fact]
     public void Page_keys_are_not_listed_twice()
     {
-        Assert.Equal(Texts.Page.Count, Texts.Page.Select(w => w.Key).Distinct().Count());
+        var keys = Texts.Page.Select(w => w.Key).Concat(Texts.PageCounts.SelectMany(count => new[] { count.Name, count.Name + ".one" })).ToList();
+
+        Assert.Equal(keys.Count, keys.Distinct().Count());
     }
 
     /// <summary>page.js has no English of its own, so a key it asks for that the plugin never sends shows as the bare key.</summary>
@@ -56,7 +59,7 @@ public class TextsTests
     public void Every_word_page_js_looks_up_exists()
     {
         var script = PageScriptText();
-        var keys = Texts.Page.Select(w => w.Key).ToHashSet();
+        var keys = Texts.Page.Select(w => w.Key).Concat(Texts.PageCounts.Select(count => count.Name)).ToHashSet();
         var looked = Regex.Matches(script, @"say\('([A-Za-z0-9]+)'").Select(m => m.Groups[1].Value);
         var tabled = Regex.Matches(script, @"'((?:tab|f|t|part|b|p|s|n)[A-Z][A-Za-z0-9]*)'").Select(m => m.Groups[1].Value);
         var used = looked.Concat(tabled).ToList();

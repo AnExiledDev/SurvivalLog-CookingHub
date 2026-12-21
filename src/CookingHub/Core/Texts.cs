@@ -85,8 +85,6 @@ public static class Texts
         ("tFail", new("Failed", "失败")),
         ("partFresh", new("All ingredients fresh", "食材全部新鲜")),
         ("partRotten", new("Spoiled ingredient", "有变质食材")),
-        ("partSeason1", new("1 seasoning", "1 种调味料")),
-        ("partSeasonN", new("{0} seasonings", "{0} 种调味料")),
         ("partExact", new("Exact recipe", "精确配方")),
         ("partStove", new("Stove quality", "灶具品质")),
         ("partDifficulty", new("Difficulty", "难度")),
@@ -127,5 +125,11 @@ public static class Texts
     };
 
     /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
-    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slcookinghubWords", Page);
+    /// <summary>The page's counts, sent as "name.one" and "name". {0} is the count.</summary>
+    public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new (string, Counted)[]
+    {
+        ("partSeason", new(new("{0} seasoning", "{0} 种调味料"), new("{0} seasonings", "{0} 种调味料"))),
+    };
+
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slcookinghubWords", Page, PageCounts);
 }

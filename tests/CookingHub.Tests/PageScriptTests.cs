@@ -42,6 +42,21 @@ public class PageScriptTests
         Assert.Equal(0, Count(page, "cookingPage().querySelectorAll('.ch-odds')"));
     }
 
+    [Theory]
+    [InlineData(1, "1 seasoning +15")]
+    [InlineData(2, "2 seasonings +27")]
+    public void The_seasoning_bonus_names_how_many_seasonings(int count, string says)
+    {
+        var page = new PageScript();
+        var value = count == 1 ? 15 : 27;
+
+        page.OpenCooking(PorkRice);
+        page.Cooking("{\"show\":true,\"odds\":true,\"cooking\":false,\"potEmpty\":false,\"ids\":[1],\"lines\":[{\"floor\":25,\"chances\":[0,20,39,41],\"parts\":[{\"kind\":\"season\",\"value\":" + value + ",\"count\":" + count + "}],\"lowest\":45}],\"nudges\":[]}");
+        page.Poll();
+
+        Assert.Contains(says, page.Text("cookingPage().querySelector('.ch-why').textContent"));
+    }
+
     [Fact]
     public void Turning_the_odds_off_clears_them_from_the_cooking_screen()
     {

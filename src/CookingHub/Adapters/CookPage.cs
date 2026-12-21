@@ -29,6 +29,7 @@ internal sealed class CookPage
         _page = new WebPage(typeof(CookPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
             Words = Texts.Words.Script,
+            ToolkitScripts = new[] { WebPage.Text },
         };
     }
 

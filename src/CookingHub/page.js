@@ -44,6 +44,14 @@
   // The plugin hands the words over before its first call, so a missing one only shows its key.
   function say(key) {
     var words = window.__slcookinghubWords || {};
+
+    // A count (PageCounts) takes the line for its number, which goes first.
+    if (words[key + '.one'] !== undefined && window.ExiledText) {
+      var args = Array.prototype.slice.call(arguments, 1);
+
+      return window.ExiledText.countNamed.apply(null, [words, key, Number(args[0])].concat(args.slice(1)));
+    }
+
     var text = words[key] || key;
 
     for (var i = 1; i < arguments.length; i++) text = text.split('{' + (i - 1) + '}').join(String(arguments[i]));
@@ -1392,7 +1400,7 @@
   }
 
   function partName(p) {
-    if (p.kind === 'season') return p.count === 1 ? say('partSeason1') : say('partSeasonN', p.count);
+    if (p.kind === 'season') return say('partSeason', p.count);
 
     return say(PART_WORD[p.kind] || p.kind);
   }

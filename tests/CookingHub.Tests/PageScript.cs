@@ -22,6 +22,9 @@ internal sealed class PageScript
     public PageScript(bool isToolkitFirst = true)
     {
         _engine.Execute(Resource("CookingHub.Tests.FakePage.js"));
+
+        // The plugin sends the Toolkit's text.js along with page.js, so it is there whichever loads first.
+        _engine.Execute(Resource("ExiledToolkit.text.js"));
         _engine.Execute(Texts.Words.Script(isChinese: false));
 
         if (isToolkitFirst) _engine.Execute(Resource("ExiledToolkit.api.js"));
