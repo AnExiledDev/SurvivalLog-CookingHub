@@ -20,7 +20,7 @@ Cooking Hub adds nothing to your save and does not edit game files. You can remo
 
 Cooking Hub does everything ProjectCook's dish preview does, so use one or the other.
 
-The panel and its messages follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.46.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+The panel and its messages follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 ## Requirements
 

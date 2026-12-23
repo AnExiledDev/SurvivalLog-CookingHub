@@ -1,0 +1,602 @@
+{
+  "format": 1,
+  "language": "ko-KR",
+  "name": "한국어",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "CookingHub.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "먼저 게임을 불러오세요."
+    },
+    "CookingHub.Texts.NotReady": {
+      "en": "Can't cook right now: {0}.",
+      "zh": "现在无法烹饪：{0}。",
+      "text": "지금은 요리할 수 없습니다: {0}."
+    },
+    "CookingHub.Texts.Away": {
+      "en": "you are away from home",
+      "zh": "你不在家中",
+      "text": "집에 있지 않습니다"
+    },
+    "CookingHub.Texts.ReadFailed": {
+      "en": "your food could not be read, see BepInEx/LogOutput.log",
+      "zh": "无法读取食材，详见 BepInEx/LogOutput.log",
+      "text": "음식을 읽을 수 없습니다. BepInEx/LogOutput.log를 확인하세요"
+    },
+    "CookingHub.Texts.Loading": {
+      "en": "the recipes are still loading",
+      "zh": "菜谱还在加载",
+      "text": "레시피를 아직 불러오는 중입니다"
+    },
+    "CookingHub.Texts.Failed": {
+      "en": "Something went wrong in Cooking Hub. See BepInEx/LogOutput.log.",
+      "zh": "Cooking Hub 出错了，详见 BepInEx/LogOutput.log。",
+      "text": "Cooking Hub에 문제가 생겼습니다. BepInEx/LogOutput.log를 확인하세요."
+    },
+    "CookingHub.Texts.NoStove": {
+      "en": "Open a stove's cooking screen first.",
+      "zh": "请先打开灶具的烹饪界面。",
+      "text": "먼저 화로의 요리 화면을 여세요."
+    },
+    "CookingHub.Texts.Cooking": {
+      "en": "This stove is already cooking.",
+      "zh": "这个灶具正在烹饪。",
+      "text": "이 화로는 이미 요리 중입니다."
+    },
+    "CookingHub.Texts.NoRecipe": {
+      "en": "Cooking Hub can't find that recipe.",
+      "zh": "找不到这个菜谱。",
+      "text": "Cooking Hub가 그 레시피를 찾을 수 없습니다."
+    },
+    "CookingHub.Texts.EmptyRefused": {
+      "en": "The food in the pot could not be put back, so nothing was loaded.",
+      "zh": "锅里的食材放不回去，所以没有放入新食材。",
+      "text": "냄비에 있던 음식을 되돌릴 수 없어 아무것도 넣지 않았습니다."
+    },
+    "CookingHub.Texts.AddedDish": {
+      "en": "Added {0} to the pot as one more dish.",
+      "zh": "已把{0}作为又一道菜放进锅里。",
+      "text": "{0}을(를) 냄비에 요리 하나로 더 넣었습니다."
+    },
+    "CookingHub.Texts.PotFull": {
+      "en": "The pot is full.",
+      "zh": "锅已经满了。",
+      "text": "냄비가 가득 찼습니다."
+    },
+    "CookingHub.Texts.StoveRefuses": {
+      "en": "This stove can't cook {0}.",
+      "zh": "这个灶具不能做{0}。",
+      "text": "이 화로로는 {0}을(를) 만들 수 없습니다."
+    },
+    "CookingHub.Texts.TooBig": {
+      "en": "{0} needs {1} slots and this stove has {2}.",
+      "zh": "{0}需要 {1} 格，这个灶具只有 {2} 格。",
+      "text": "{0}에는 {1}칸이 필요한데 이 화로는 {2}칸입니다."
+    },
+    "CookingHub.Texts.NotEnough": {
+      "en": "Not enough fresh food for {0}.",
+      "zh": "新鲜食材不够做{0}。",
+      "text": "{0}을(를) 만들 신선한 음식이 부족합니다."
+    },
+    "CookingHub.Texts.Filled": {
+      "en": "Loaded the ingredients for {0}.",
+      "zh": "已为{0}放好食材。",
+      "text": "{0} 재료를 넣었습니다."
+    },
+    "CookingHub.Texts.MovedSome": {
+      "en": "Moved {0} of {1}. The game wouldn't take the rest.",
+      "zh": "已放入 {0}/{1} 份，其余的放不进去。",
+      "text": "{1}개 중 {0}개를 옮겼습니다. 나머지는 게임이 받지 않았습니다."
+    },
+    "CookingHub.Texts.NoneLeft": {
+      "en": "No fresh {0} left.",
+      "zh": "没有新鲜的{0}了。",
+      "text": "신선한 {0}이(가) 없습니다."
+    },
+    "CookingHub.Texts.Added": {
+      "en": "Added {0}.",
+      "zh": "已加入{0}。",
+      "text": "{0}을(를) 넣었습니다."
+    },
+    "CookingHub.Texts.MoveRefused": {
+      "en": "The game wouldn't move that.",
+      "zh": "没能移动这份食材。",
+      "text": "게임이 그것을 옮기지 못하게 합니다."
+    },
+    "CookingHub.Texts.NothingSpoiled": {
+      "en": "No spoiled {0} in the pot.",
+      "zh": "锅里没有变质的{0}。",
+      "text": "냄비에 상한 {0}이(가) 없습니다."
+    },
+    "CookingHub.Texts.Swapped": {
+      "en": "Swapped the spoiled {0} for a fresh one.",
+      "zh": "已把变质的{0}换成新鲜的。",
+      "text": "상한 {0}을(를) 신선한 것으로 바꿨습니다."
+    },
+    "CookingHub.Texts.NoFuelStove": {
+      "en": "This stove does not burn fuel.",
+      "zh": "这个灶具不用燃料。",
+      "text": "이 화로는 연료를 쓰지 않습니다."
+    },
+    "CookingHub.Texts.FuelFull": {
+      "en": "The fuel slots are full.",
+      "zh": "燃料格已满。",
+      "text": "연료 칸이 가득 찼습니다."
+    },
+    "CookingHub.Texts.FuelByHand": {
+      "en": "Put one fuel in by hand first. Top up adds more of the same kind.",
+      "zh": "请先手动放入一份燃料，补充时会加入同一种燃料。",
+      "text": "먼저 연료를 하나 직접 넣으세요. 그러면 같은 종류로 채웁니다."
+    },
+    "CookingHub.Texts.NoFuelLeft": {
+      "en": "No more of this stove's fuel in your bag or storage.",
+      "zh": "背包和储物中没有这个灶具用的燃料了。",
+      "text": "이 화로에 쓰는 연료가 가방과 보관함에 더 없습니다."
+    },
+    "CookingHub.Texts.FuelAdded": {
+      "en": "Added {0} fuel.",
+      "zh": "已加入 {0} 份燃料。",
+      "text": "연료 {0}개를 넣었습니다."
+    },
+    "CookingHub.Texts.FuelRefused": {
+      "en": "The game wouldn't take the fuel.",
+      "zh": "燃料放不进去。",
+      "text": "게임이 연료를 받지 않았습니다."
+    },
+    "CookingHub.Texts.NoLast": {
+      "en": "Nothing has been cooked on this stove since the game started.",
+      "zh": "本次启动游戏后，这个灶具还没有做过菜。",
+      "text": "게임을 켠 뒤로 이 화로에서 요리한 것이 없습니다."
+    },
+    "CookingHub.Texts.ToastSource": {
+      "en": "Cooking Hub",
+      "zh": "烹饪中心",
+      "text": "Cooking Hub"
+    },
+    "CookingHub.Texts.DishStored": {
+      "en": "Put {0} away in {1}.",
+      "zh": "已把{0}放进{1}。",
+      "text": "{0}을(를) {1}에 넣었습니다."
+    },
+    "CookingHub.Texts.DishStays": {
+      "en": "{0} stays in the stove because no storage is tagged for it.",
+      "zh": "{0}留在灶具里：没有带相应标签的储物。",
+      "text": "{0}은(는) 태그가 맞는 보관함이 없어 화로에 남습니다."
+    },
+    "CookingHub.Texts.DishStaysFull": {
+      "en": "{0} stays in the stove because {1} is full.",
+      "zh": "{0}留在灶具里：{1}已满。",
+      "text": "{1}이(가) 가득 차서 {0}은(는) 화로에 남습니다."
+    },
+    "CookingHub.Texts.DishStaysAllFull": {
+      "en": "{0} stays in the stove because {1} and every other storage that takes it are full.",
+      "zh": "{0}留在灶具里：{1}和其他能放它的储物都满了。",
+      "text": "{1}과(와) 이 요리를 받는 다른 보관함이 모두 가득 차서 {0}은(는) 화로에 남습니다."
+    },
+    "CookingHub.Texts.DishStaysQueue": {
+      "en": " The stove's queue waits until the dish is out. Cooking Hub tries again every {0} seconds.",
+      "zh": "这个灶具的队列要等这道菜取出后才继续，每 {0} 秒会再试一次。",
+      "text": " 요리를 꺼낼 때까지 이 화로의 대기열은 멈춥니다. Cooking Hub가 {0}초마다 다시 시도합니다."
+    },
+    "CookingHub.Texts.Queued": {
+      "en": "Queued {0}.",
+      "zh": "已将{0}加入队列。",
+      "text": "{0}을(를) 대기열에 넣었습니다."
+    },
+    "CookingHub.Texts.QueueFull": {
+      "en": "The queue is full.",
+      "zh": "队列已满。",
+      "text": "대기열이 가득 찼습니다."
+    },
+    "CookingHub.Texts.SetAside": {
+      "en": "The ingredients for {0} are reserved for queued dishes.",
+      "zh": "做{0}的食材已留给排队的菜。",
+      "text": "{0}에 쓸 재료는 대기열의 요리용으로 남겨 두었습니다."
+    },
+    "CookingHub.Texts.Unqueued": {
+      "en": "Removed {0} from the queue.",
+      "zh": "已将{0}移出队列。",
+      "text": "{0}을(를) 대기열에서 뺐습니다."
+    },
+    "CookingHub.Texts.QueueStarted": {
+      "en": "Started {0} from the queue on {1}.",
+      "zh": "已从队列开始在{1}做{0}。",
+      "text": "대기열의 {0}을(를) {1}에서 요리하기 시작했습니다."
+    },
+    "CookingHub.Texts.QueueNotStarted": {
+      "en": "Loaded {1} for {0} from the queue, but it didn't start cooking. Press Start Cooking yourself.",
+      "zh": "已从队列为{0}在{1}放好食材，但没有开始烹饪。请手动点击「开始烹饪」。",
+      "text": "대기열의 {0} 재료를 {1}에 넣었지만 요리가 시작되지 않았습니다. 요리 시작을 직접 누르세요."
+    },
+    "CookingHub.Texts.QueueNoHeat": {
+      "en": "{0} has dishes queued but no fuel or power.",
+      "zh": "{0}有排队的菜，但没有燃料或电力。",
+      "text": "{0}에 대기 중인 요리가 있지만 연료나 전력이 없습니다."
+    },
+    "CookingHub.Texts.QueueShort": {
+      "en": "{0} has dishes queued but not enough fresh food for any of them.",
+      "zh": "{0}有排队的菜，但新鲜食材不够做其中任何一道。",
+      "text": "{0}에 대기 중인 요리가 있지만 어느 것도 만들 만큼 신선한 음식이 없습니다."
+    },
+    "CookingHub.Texts.Starting": {
+      "en": "Loaded the ingredients for {0}. Starting to cook.",
+      "zh": "已为{0}放好食材，正在开始烹饪。",
+      "text": "{0} 재료를 넣었습니다. 요리를 시작합니다."
+    },
+    "CookingHub.Texts.Bag": {
+      "en": "Bag",
+      "zh": "背包",
+      "text": "가방"
+    },
+    "CookingHub.Texts.Storage": {
+      "en": "Storage",
+      "zh": "储物",
+      "text": "보관함"
+    },
+    "CookingHub.Texts.Pot": {
+      "en": "Pot",
+      "zh": "锅中",
+      "text": "냄비"
+    },
+    "CookingHub.Texts.Page.tabPantry": {
+      "en": "Pantry",
+      "zh": "食材库存",
+      "text": "식재료"
+    },
+    "CookingHub.Texts.Page.fAll": {
+      "en": "All",
+      "zh": "全部",
+      "text": "전체"
+    },
+    "CookingHub.Texts.Page.fLocked": {
+      "en": "Locked",
+      "zh": "未解锁",
+      "text": "잠김"
+    },
+    "CookingHub.Texts.Page.sortBy": {
+      "en": "Sort:",
+      "zh": "排序：",
+      "text": "정렬:"
+    },
+    "CookingHub.Texts.Page.sNone": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "기본"
+    },
+    "CookingHub.Texts.Page.sSatiety": {
+      "en": "Satiety",
+      "zh": "饱腹",
+      "text": "포만감"
+    },
+    "CookingHub.Texts.Page.sStamina": {
+      "en": "Stamina",
+      "zh": "精力",
+      "text": "스태미나"
+    },
+    "CookingHub.Texts.Page.sMorale": {
+      "en": "Morale",
+      "zh": "心态",
+      "text": "사기"
+    },
+    "CookingHub.Texts.Page.sHealth": {
+      "en": "Fitness",
+      "zh": "健康",
+      "text": "건강"
+    },
+    "CookingHub.Texts.Page.sVitality": {
+      "en": "Life",
+      "zh": "生命",
+      "text": "생명력"
+    },
+    "CookingHub.Texts.Page.sQuality": {
+      "en": "Quality",
+      "zh": "品质",
+      "text": "품질"
+    },
+    "CookingHub.Texts.Page.anyType": {
+      "en": "any {0}",
+      "zh": "任意{0}",
+      "text": "아무 {0}"
+    },
+    "CookingHub.Texts.Page.pSpoiled": {
+      "en": "{0} spoiled",
+      "zh": "{0} 份已变质",
+      "text": "{0}개 상함"
+    },
+    "CookingHub.Texts.Page.listComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "CookingHub.Texts.Page.clause": {
+      "en": "{0}, {1}",
+      "zh": "{0}，{1}",
+      "text": "{0}, {1}"
+    },
+    "CookingHub.Texts.Page.pKeeps": {
+      "en": "Keeps",
+      "zh": "不会变质",
+      "text": "상하지 않음"
+    },
+    "CookingHub.Texts.Page.pEmpty": {
+      "en": "You have no food to cook with.",
+      "zh": "你没有可用于烹饪的食材。",
+      "text": "요리할 음식이 없습니다."
+    },
+    "CookingHub.Texts.Page.hours": {
+      "en": "{0} h",
+      "zh": "{0} 小时",
+      "text": "{0}시간"
+    },
+    "CookingHub.Texts.Page.days": {
+      "en": "{0} d",
+      "zh": "{0} 天",
+      "text": "{0}일"
+    },
+    "CookingHub.Texts.Page.tPerfect": {
+      "en": "Perfect",
+      "zh": "完美",
+      "text": "완벽"
+    },
+    "CookingHub.Texts.Page.tGood": {
+      "en": "Good",
+      "zh": "优良",
+      "text": "좋음"
+    },
+    "CookingHub.Texts.Page.tNormal": {
+      "en": "Average",
+      "zh": "普通",
+      "text": "보통"
+    },
+    "CookingHub.Texts.Page.tFail": {
+      "en": "Failed",
+      "zh": "失败",
+      "text": "실패"
+    },
+    "CookingHub.Texts.Page.partFresh": {
+      "en": "All ingredients fresh",
+      "zh": "食材全部新鲜",
+      "text": "모든 재료가 신선함"
+    },
+    "CookingHub.Texts.Page.partRotten": {
+      "en": "Spoiled ingredient",
+      "zh": "有变质食材",
+      "text": "상한 재료"
+    },
+    "CookingHub.Texts.Page.partExact": {
+      "en": "Exact recipe",
+      "zh": "精确配方",
+      "text": "레시피와 일치"
+    },
+    "CookingHub.Texts.Page.partStove": {
+      "en": "Stove quality",
+      "zh": "灶具品质",
+      "text": "화로 품질"
+    },
+    "CookingHub.Texts.Page.partDifficulty": {
+      "en": "Difficulty",
+      "zh": "难度",
+      "text": "난이도"
+    },
+    "CookingHub.Texts.Page.nSeason": {
+      "en": "Add {0}",
+      "zh": "加入{0}",
+      "text": "{0} 넣기"
+    },
+    "CookingHub.Texts.Page.nSwap": {
+      "en": "Swap the spoiled {0} for fresh",
+      "zh": "把变质的{0}换成新鲜的",
+      "text": "상한 {0}을(를) 신선한 것으로 바꾸기"
+    },
+    "CookingHub.Texts.Page.nGain": {
+      "en": "about +{0} Perfect",
+      "zh": "完美约 +{0}",
+      "text": "완벽 확률 약 +{0}"
+    },
+    "CookingHub.Texts.Page.tabBook": {
+      "en": "Recipe Book",
+      "zh": "菜谱",
+      "text": "레시피 책"
+    },
+    "CookingHub.Texts.Page.tabNow": {
+      "en": "Cook now",
+      "zh": "现在能做",
+      "text": "지금 요리"
+    },
+    "CookingHub.Texts.Page.searchFood": {
+      "en": "Search dishes or food",
+      "zh": "搜索菜品或食材",
+      "text": "요리나 음식 검색"
+    },
+    "CookingHub.Texts.Page.fCanLoad": {
+      "en": "Can load",
+      "zh": "可以放入",
+      "text": "넣을 수 있음"
+    },
+    "CookingHub.Texts.Page.fNew": {
+      "en": "New",
+      "zh": "新菜",
+      "text": "새 요리"
+    },
+    "CookingHub.Texts.Page.missing": {
+      "en": "Missing: {0}",
+      "zh": "缺少：{0}",
+      "text": "부족: {0}"
+    },
+    "CookingHub.Texts.Page.load": {
+      "en": "Load",
+      "zh": "放入",
+      "text": "세팅"
+    },
+    "CookingHub.Texts.Page.queue": {
+      "en": "Queue",
+      "zh": "排队",
+      "text": "대기열에 넣기"
+    },
+    "CookingHub.Texts.Page.unqueue": {
+      "en": "Remove",
+      "zh": "移除",
+      "text": "제거"
+    },
+    "CookingHub.Texts.Page.tabQueue": {
+      "en": "Queued",
+      "zh": "队列",
+      "text": "대기열"
+    },
+    "CookingHub.Texts.Page.waiting": {
+      "en": "waiting",
+      "zh": "等待中",
+      "text": "대기 중"
+    },
+    "CookingHub.Texts.Page.queueShortChip": {
+      "en": "short of food",
+      "zh": "食材不足",
+      "text": "음식 부족"
+    },
+    "CookingHub.Texts.Page.queueNote": {
+      "en": "This stove cooks these in order once you take its finished dishes out. Each dish's ingredients are reserved, so Load and other stoves won't use them. A dish that's short of food waits while the next one cooks.",
+      "zh": "取走这个灶具里做好的菜后，它会按顺序做这些菜。每道菜的食材都已留好，「放入」和其他灶具不会用掉。食材不够的菜会等着，先做下一道。",
+      "text": "완성된 요리를 꺼내면 이 화로가 순서대로 요리합니다. 각 요리의 재료는 따로 남겨 두므로 '세팅' 버튼이나 다른 화로가 쓰지 않습니다. 음식이 부족한 요리는 기다리고 다음 요리를 먼저 만듭니다."
+    },
+    "CookingHub.Texts.Page.queueNone": {
+      "en": "Nothing is queued for this stove. Press Queue on a dish to add it. If the stove is empty and not cooking, it starts right away.",
+      "zh": "这个灶具没有排队的菜。点击菜品的「排队」即可加入。灶具空着又没在烹饪时，会马上开始做。",
+      "text": "이 화로에는 대기 중인 요리가 없습니다. 요리에서 '대기열에 넣기'를 누르면 추가됩니다. 화로가 비어 있고 요리 중이 아니면 바로 시작합니다."
+    },
+    "CookingHub.Texts.Page.spoiledWord": {
+      "en": "spoiled",
+      "zh": "已变质",
+      "text": "상함"
+    },
+    "CookingHub.Texts.Page.nowNote": {
+      "en": "Made from your bag and every storage. Dishes whose food spoils soonest come first.",
+      "zh": "用背包和所有储物里的食材。食材最快变质的菜排在前面。",
+      "text": "가방과 모든 보관함의 음식으로 만듭니다. 음식이 가장 빨리 상하는 요리가 먼저 나옵니다."
+    },
+    "CookingHub.Texts.Page.nowNone": {
+      "en": "Your food can't make anything on this stove right now.",
+      "zh": "你现在的食材在这个灶具上什么都做不了。",
+      "text": "지금 가진 음식으로는 이 화로에서 만들 수 있는 것이 없습니다."
+    },
+    "CookingHub.Texts.Page.tabUnlearned": {
+      "en": "Not learned",
+      "zh": "未学会",
+      "text": "안 배움"
+    },
+    "CookingHub.Texts.Page.unlearnedNote": {
+      "en": "Recipes this stove can cook that your recipe book does not show yet. Cooking one teaches it.",
+      "zh": "这个灶具能做、但菜谱里还没显示的菜。做过一次就会学会。",
+      "text": "이 화로로 만들 수 있지만 레시피 책에 아직 없는 레시피입니다. 한 번 요리하면 배웁니다."
+    },
+    "CookingHub.Texts.Page.unlearnedNone": {
+      "en": "This stove has no recipes left to learn.",
+      "zh": "这个灶具没有要学的菜谱了。",
+      "text": "이 화로로 더 배울 레시피가 없습니다."
+    },
+    "CookingHub.Texts.Page.unlearnedChip": {
+      "en": "not learned",
+      "zh": "未学会",
+      "text": "안 배움"
+    },
+    "CookingHub.Texts.Page.showsAt": {
+      "en": "cooking level {0}",
+      "zh": "烹饪等级 {0}",
+      "text": "요리 레벨 {0}"
+    },
+    "CookingHub.Texts.Page.pantryNote": {
+      "en": "Click a food to put one in the pot from your bag or storage.",
+      "zh": "点击食材，从背包或储物放一份到锅里。",
+      "text": "음식을 누르면 가방이나 보관함에서 하나를 냄비에 넣습니다."
+    },
+    "CookingHub.Texts.Page.speed": {
+      "en": "x{0} speed",
+      "zh": "{0} 倍速度",
+      "text": "속도 x{0}"
+    },
+    "CookingHub.Texts.Page.quality": {
+      "en": "+{0} quality",
+      "zh": "品质 +{0}",
+      "text": "품질 +{0}"
+    },
+    "CookingHub.Texts.Page.cookTime": {
+      "en": "Cook time {0}",
+      "zh": "烹饪时间 {0}",
+      "text": "요리 시간 {0}"
+    },
+    "CookingHub.Texts.Page.hm": {
+      "en": "{0}h {1}m",
+      "zh": "{0}小时{1}分",
+      "text": "{0}시간 {1}분"
+    },
+    "CookingHub.Texts.Page.mins": {
+      "en": "{0}m",
+      "zh": "{0}分",
+      "text": "{0}분"
+    },
+    "CookingHub.Texts.Page.repeat": {
+      "en": "Repeat last: {0}",
+      "zh": "重做上一道：{0}",
+      "text": "마지막 요리 다시: {0}"
+    },
+    "CookingHub.Texts.Page.topUp": {
+      "en": "Top up from storage ({0})",
+      "zh": "从储物补充（{0}）",
+      "text": "보관함에서 채우기 ({0})"
+    },
+    "CookingHub.Texts.Page.whyLevel": {
+      "en": "Cooking level {0}: rolls {1}-100",
+      "zh": "烹饪等级 {0}：掷点 {1}-100",
+      "text": "요리 레벨 {0}: 주사위 {1}-100"
+    },
+    "CookingHub.Texts.PageCounts.partSeason.One": {
+      "en": "{0} seasoning",
+      "zh": "{0} 种调味料",
+      "text": "양념 {0}개"
+    },
+    "CookingHub.Texts.PageCounts.partSeason.Many": {
+      "en": "{0} seasonings",
+      "zh": "{0} 种调味料",
+      "text": "양념 {0}개",
+      "counts": {
+        "other": "양념 {0}개"
+      }
+    },
+    "CookingHub.about.Description": {
+      "en": "A better stove screen with tabs, a searchable recipe book with odds, Load from storage, a cooking queue, Repeat last and fuel top up. The cooking screen shows the chance of each quality, why, and what would raise it, and you can add a seasoning or swap a spoiled ingredient in one click. Cook now lists every dish the stove can make from your bag and home storage. Queued dishes start on their own once you take a stove's finished dishes out. Pantry shows all your food and what spoils soonest. You can also have finished dishes put away by storage tag.",
+      "zh": "更好的灶具界面：标签页、可搜索并显示概率的菜谱、从储物放入、烹饪队列、重做上一道和补充燃料。烹饪界面会显示各品质的概率、原因和提高方法，一键就能加入调味料或换掉变质食材。「现在能做」列出这个灶具用背包和家中储物能做的每道菜。取走灶具里做好的菜后，排队的菜会自动开始烹饪。「食材库存」显示你所有的食材以及最快变质的。还可以打开按储物标签自动收菜。",
+      "text": "더 나은 화로 화면입니다. 탭, 확률을 보여 주는 검색 가능한 레시피 책, 보관함에서 재료 넣기, 요리 대기열, 마지막 요리 다시 하기, 연료 채우기가 있습니다. 요리 화면은 각 품질의 확률과 이유, 높이는 방법을 보여 주고, 클릭 한 번으로 양념을 넣거나 상한 재료를 바꿀 수 있습니다. '지금 요리'는 가방과 집 보관함의 음식으로 이 화로가 만들 수 있는 모든 요리를 보여 줍니다. 화로에서 완성된 요리를 꺼내면 대기 중인 요리가 저절로 시작됩니다. '식재료'는 가진 음식 전부와 가장 빨리 상하는 것을 보여 줍니다. 완성된 요리를 보관함 태그에 따라 넣어 두게 할 수도 있습니다."
+    },
+    "CookingHub.config.Diagnostics.LogToFile": {
+      "en": "When true, what Cooking Hub does is also written to BepInEx\\cooking-hub.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，Cooking Hub 的操作也会写入 BepInEx\\cooking-hub.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "true면 Cooking Hub가 하는 일을 BepInEx\\cooking-hub.log에도 기록합니다. 이 파일은 게임을 다시 켜도 남습니다. 문제를 알릴 때 켜세요."
+    },
+    "CookingHub.config.General.FillSpoilingFirst": {
+      "en": "When true, Load and Repeat last fill the pot with the food closest to spoiling first. When false, they use the freshest food first.",
+      "zh": "设为 true 时，「放入」和「重做上一道」会优先使用快变质的食材。设为 false 时，优先使用最新鲜的食材。",
+      "text": "true면 재료 넣기와 마지막 요리 다시 하기가 가장 빨리 상할 음식부터 냄비에 넣습니다. false면 가장 신선한 음식부터 씁니다."
+    },
+    "CookingHub.config.General.ShowOdds": {
+      "en": "When true, the cooking screen shows the chance of each quality under every dish it says the pot will make, with the reasons and what would raise it.",
+      "zh": "设为 true 时，烹饪界面会在锅里将做出的每道菜下方显示各品质的概率、原因，以及怎样提高。",
+      "text": "true면 요리 화면에서 냄비로 만들 수 있다고 나오는 모든 요리 아래에 각 품질의 확률과 이유, 높이는 방법이 표시됩니다."
+    },
+    "CookingHub.config.General.PutDishesAway": {
+      "en": "When true, a finished dish is moved out of the stove into the home storage whose tags want it, the way Storage Hub puts items away. If no tagged storage takes it, it goes to a storage that already holds that dish. If no storage has room, the dish stays in the stove.",
+      "zh": "设为 true 时，做好的菜会从灶具移到标签需要它的家中储物里，方式与 Storage Hub 收纳物品相同。没有带标签的储物能放时，会放进已有这道菜的储物。都放不下时，菜会留在灶具里。",
+      "text": "true면 완성된 요리를 화로에서 꺼내 태그가 맞는 집 보관함으로 옮깁니다. Storage Hub가 물건을 넣는 방식과 같습니다. 태그가 맞는 보관함이 받지 못하면 그 요리가 이미 들어 있는 보관함으로 갑니다. 자리가 있는 보관함이 없으면 화로에 남습니다."
+    },
+    "CookingHub.config.General.ShowUnlearnedRecipes": {
+      "en": "When true, the cooking screen gets a Not learned tab listing the recipes this stove can cook that the recipe book does not show yet, with the food you have for each. When false, only the recipes the game shows are listed.",
+      "zh": "设为 true 时，烹饪界面会多一个「未学会」标签页，列出这个灶具能做、但菜谱里还没显示的菜，以及你有的食材。设为 false 时，只列出游戏显示的菜谱。",
+      "text": "true면 요리 화면에 '안 배움' 탭이 생깁니다. 이 화로로 만들 수 있지만 레시피 책에 아직 없는 레시피와 각각에 쓸 음식을 얼마나 가졌는지 보여 줍니다. false면 게임이 보여 주는 레시피만 나옵니다."
+    },
+    "CookingHub.config.Interface.UiScale": {
+      "en": "The size of Cooking Hub's tabs and recipe book on the cooking screen, in percent, from 75 to 200. At 0 they use the UI size set in Exiled's Toolkit (its UiScale). If the cooking screen wouldn't fit in the window at this size, the book shrinks until it does.",
+      "zh": "烹饪界面上 Cooking Hub 的标签页和菜谱的大小（百分比），范围 75 到 200。设为 0 时跟随 Exiled's Toolkit 的界面大小（它的 UiScale）。按这个大小烹饪界面放不进窗口时，菜谱会缩小到刚好放得下。",
+      "text": "요리 화면에 있는 Cooking Hub 탭과 레시피 책의 크기입니다. 퍼센트이며 75부터 200까지입니다. 0이면 Exiled's Toolkit의 UI 크기(UiScale)를 씁니다. 이 크기로 요리 화면이 창에 들어가지 않으면 들어갈 때까지 책이 작아집니다."
+    }
+  }
+}
