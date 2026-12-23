@@ -14,7 +14,7 @@ Description (Steam BBCode):
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.38.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857783010]Stacking[/url], food goes in the pot one at a time. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857806228]Machine Speed[/url], the cook time shown is the faster one.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe.[/*]
-[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Know what you can cook and how good it will turn out before you light the stove. Cooking Hub adds tabs to every stove, juicer, microwave, oven and coffee machine: a recipe book with odds, a list of what you can cook right now, and a Load button that takes food from your storages.
@@ -49,7 +49,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\cooking-hub.log.
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.38.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857783010]Stacking[/url] 时，食材会一份一份放入锅中。装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857806228]Machine Speed[/url] 时，显示的烹饪时间就是加快后的时间。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。[/*]
-[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 开火之前就知道能做什么菜、能做出什么品质。Cooking Hub 给每个灶具、榨汁机、微波炉、烤箱和咖啡机的烹饪界面加上标签页：显示概率的菜谱、现在能做的菜，以及从储物取食材的「放入」按钮。
