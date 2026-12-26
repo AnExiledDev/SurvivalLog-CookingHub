@@ -24,10 +24,11 @@ The panel and its messages follow the game's language: English, Chinese, Korean,
 
 ## Requirements
 
-- Survival Log 1.2.24806. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.25264. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Stacking](https://www.nexusmods.com/survivallog/mods/74). Cooking Hub loads food Stacking made stackable one unit at a time, the way Stacking wants it. Without Stacking, nothing changes.
 - Optional: [Machine Speed](https://www.nexusmods.com/survivallog/mods/83). When it makes cooking faster, the cook time Cooking Hub shows on the cooking screen is the faster time. Without Machine Speed, nothing changes.
+- Optional: Kitchen Expanded. When a Professional Stove has its fuel backup turned on, the cooking queue starts dishes on it during a power outage if it has fuel, and Top up fills its fuel slots. Without Kitchen Expanded, nothing changes.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.38.0 or newer. Cooking Hub does not load without it. It shows Cooking Hub's messages as toasts and applies settings changed on the Mod Manager's Mods screen without a restart.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 
@@ -52,7 +53,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.cookinghub.cfg`, created th
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Cooking Hub 0.9.6 started`. A line starting with `could not` means part of the mod does not work on this game version.
+Check `BepInEx\LogOutput.log` for `===== Cooking Hub 0.9.16 started`. A line starting with `could not` means part of the mod does not work on this game version.
 
 ## Feedback and bug reports
 

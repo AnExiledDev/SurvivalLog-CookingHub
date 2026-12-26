@@ -49,6 +49,21 @@ public class AdviceTests
     }
 
     [Fact]
+    public void A_power_station_gets_no_seasoning_nudge_even_with_its_fuel_backup_on()
+    {
+        var withoutFire = PorkRiceInPot();
+        var onBackup = PorkRiceInPot();
+
+        withoutFire.BurnsFuel = false;
+        onBackup.IsFuelBackup = true;
+        withoutFire.Stock.Add(S(1, Salt));
+        onBackup.Stock.Add(S(1, Salt));
+
+        Assert.Empty(AdviceOf(withoutFire).Nudges);
+        Assert.Empty(AdviceOf(onBackup).Nudges);
+    }
+
+    [Fact]
     public void A_seasoning_already_in_the_pot_is_not_suggested_again()
     {
         var game = PorkRiceInPot();

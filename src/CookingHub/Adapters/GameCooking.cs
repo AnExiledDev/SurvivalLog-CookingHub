@@ -21,7 +21,6 @@ namespace CookingHub.Adapters;
 internal sealed partial class GameCooking : ICookGame, IKitchenWatch
 {
     private const int FoodCategory = 1;
-    private const int BurnsFuelType = 1;
 
     private readonly Action<string> _log;
     private const int MaxOrigins = 2000;
@@ -477,15 +476,17 @@ internal sealed partial class GameCooking : ICookGame, IKitchenWatch
     }
 
     /// <summary>
-    /// A stove that burns fuel (CookType 1): its slots, the kinds it burns (what its slots hold now, else what it was
-    /// built with), and the player's burnable stacks of those kinds. Null for a cooker with no fire.
+    /// A stove that burns fuel, or a power station with its fuel backup on (<see cref="StoveHeat.ReadsFuel"/>): its slots,
+    /// the kinds it burns (what its slots hold now, else what it was built with), and the player's burnable stacks of
+    /// those kinds. Null for a cooker with no fire. Kitchen Expanded is asked only about a station that runs on power.
     /// </summary>
     private Fuel? ReadFuel(Il2CppSystem.Collections.Generic.List<ItemData>? available, ConfigManager config, AgentManager agents, Config_FurnitureCook cook, long furnitureId, long roleId, int hour, Places places)
     {
         var furniture = FurnitureOf(agents, furnitureId);
         var cooking = furniture == null ? null : AgentTools.GetAgentComponent<CookingComponent>(furniture);
+        var isBackupOn = cook.CookType == StoveHeat.UsesPower && KitchenStoves.IsBackupOn(furnitureId, _log);
 
-        if (cook.CookType != BurnsFuelType || cooking == null) return null;
+        if (!StoveHeat.ReadsFuel(cook.CookType, isBackupOn) || cooking == null) return null;
 
         var slots = cooking.GetFuelSlots();
         var held = new HashSet<int>();
@@ -503,7 +504,7 @@ internal sealed partial class GameCooking : ICookGame, IKitchenWatch
         var preferred = held;
         var maxSlots = cooking.MaxFuelSlots > 0 ? cooking.MaxFuelSlots : cook.FuelSlotCount;
 
-        return new Fuel(maxSlots, slots?.Count ?? 0, preferred, ReadFuelStock(available, config, preferred, roleId, hour, places));
+        return new Fuel(maxSlots, slots?.Count ?? 0, preferred, ReadFuelStock(available, config, preferred, roleId, hour, places), StoveHeat.IsBackupFuel(cook.CookType));
     }
 
     /// <summary>The player's stacks of the given fuel kinds, from the same bag and storages food is read from, less what the player locked.</summary>

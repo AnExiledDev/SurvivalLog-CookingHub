@@ -139,6 +139,7 @@ public static class OverlayPrint
 
             Add(fuel.Slots);
             Add(fuel.Used);
+            Add(fuel.IsBackup ? 1 : 0);
             AddSet(fuel.Preferred);
             AddStacks(fuel.Stock);
         }

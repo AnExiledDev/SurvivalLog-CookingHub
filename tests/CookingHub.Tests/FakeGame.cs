@@ -108,6 +108,9 @@ internal sealed class FakeGame : ICookGame
     /// <summary>False for a cooker with no fire, like a juicer.</summary>
     public bool BurnsFuel { get; set; } = true;
 
+    /// <summary>True for a power station whose fuel is only a backup, like Kitchen Expanded's Professional Stove.</summary>
+    public bool IsFuelBackup { get; set; }
+
     public int FuelSlots { get; set; } = 4;
 
     public int FuelUsed { get; set; } = 1;
@@ -172,7 +175,7 @@ internal sealed class FakeGame : ICookGame
         new(Book, Level, Cooked, CraftUnlocked, Stock.ToList(), IsStoveOpen ? OpenStove() : null, MultiPotLevel);
 
     private Stove OpenStove() =>
-        new(StoveId, Workbench, Bag, MaxFood, false, IsCooking, 0, Allowed, Pot.ToList(), Forecasts.ToList(), "Stove", 1f, 0, BurnsFuel ? new Fuel(FuelSlots, FuelUsed, FuelPreferred.ToList(), FuelStock.ToList()) : null, SlotsByUnit);
+        new(StoveId, Workbench, Bag, MaxFood, false, IsCooking, 0, Allowed, Pot.ToList(), Forecasts.ToList(), "Stove", 1f, 0, BurnsFuel ? new Fuel(FuelSlots, FuelUsed, FuelPreferred.ToList(), FuelStock.ToList(), IsFuelBackup) : null, SlotsByUnit);
 
     public bool IsLoaded() => Override is not CookRead.NoGame;
 

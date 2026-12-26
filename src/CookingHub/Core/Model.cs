@@ -79,9 +79,10 @@ public sealed record Forecast(int RecipeId, bool IsExact, bool IsKnown);
 
 /// <summary>
 /// A stove's fuel: how many slots it has and how many hold fuel, the kinds it burns (what it holds now and what it
-/// came with), and the stacks of those kinds the player has in their bag and home storage.
+/// came with), and the stacks of those kinds the player has in their bag and home storage. IsBackup is true when the
+/// station runs on power and burns this fuel only while the power is out (<see cref="StoveHeat"/>).
 /// </summary>
-public sealed record Fuel(int Slots, int Used, IReadOnlyCollection<int> Preferred, IReadOnlyList<Stack> Stock)
+public sealed record Fuel(int Slots, int Used, IReadOnlyCollection<int> Preferred, IReadOnlyList<Stack> Stock, bool IsBackup = false)
 {
     public int Free => System.Math.Max(0, Slots - Used);
 
@@ -91,7 +92,7 @@ public sealed record Fuel(int Slots, int Used, IReadOnlyCollection<int> Preferre
 /// <summary>
 /// The cooking panel while it is open: the stove, what is in its pot (the workbench), how much fits, and the dishes the
 /// panel forecasts for it. Allowed is null when the stove takes every recipe. Fuel is null for a stove that burns none
-/// (a juicer, a microwave). HotPotSeconds is 0 when the stove's row gives no hot pot time. SlotsByUnit is true when
+/// (a juicer, a microwave, or a power station whose fuel backup is off). HotPotSeconds is 0 when the stove's row gives no hot pot time. SlotsByUnit is true when
 /// each unit of a stack takes a slot of its own in the pot (the Stacking mod's rule), so a stack goes in a unit at a time.
 /// DurationMul is the difficulty's cook time multiplier (DifficultyExtraParams.CookDurationMul).
 /// </summary>

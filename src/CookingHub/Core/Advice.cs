@@ -36,8 +36,9 @@ public static class Advice
 
         var recipe = kitchen.Book.Recipes[main.RecipeId];
         var nudges = new List<Nudge>();
-        // A cooker without a fire (a juicer, a microwave) gets no seasoning nudge, as the approved screen has it.
-        var seasoning = stove.Fuel != null ? SeasoningToAdd(kitchen, stove) : null;
+        // A cooker without a fire (a juicer, a microwave) gets no seasoning nudge, as the approved screen has it. A power
+        // station with a fuel backup is still one of those, so turning the backup on does not change its advice.
+        var seasoning = stove.Fuel is { IsBackup: false } ? SeasoningToAdd(kitchen, stove) : null;
 
         if (seasoning != null)
         {

@@ -12,10 +12,11 @@ namespace CookingHub;
 [BepInDependency(ToolkitGuid, ToolkitVersion)]
 [BepInDependency(StackingGuid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(MachineSpeedCooks.Guid, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(KitchenStoves.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.cookinghub";
-    private const string Version = "0.9.15";
+    private const string Version = "0.9.16";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings and UI size all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";

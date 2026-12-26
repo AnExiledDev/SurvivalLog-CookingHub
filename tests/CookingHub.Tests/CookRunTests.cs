@@ -349,6 +349,15 @@ public class CookRunTests
     }
 
     [Fact]
+    public void Top_up_fills_a_power_stations_backup_fuel_like_a_fuel_stoves()
+    {
+        var game = new FakeGame { IsFuelBackup = true, FuelSlots = 4, FuelUsed = 0, FuelStock = { S(50, Firewood, count: 5, owner: Chest) } };
+
+        Assert.Equal("Added 4 fuel.", CookRun.TopUp(game, false).Message);
+        Assert.Equal(4, game.FuelUsed);
+    }
+
+    [Fact]
     public void Top_up_waits_for_a_first_fuel_put_in_by_hand()
     {
         var game = new FakeGame { FuelStock = { S(50, Firewood, count: 5) } };

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.16
+
+- Made for Survival Log 1.2.25264.
+- With Kitchen Expanded, the cooking queue now starts dishes on a Professional Stove during a power outage when its fuel backup is on and it has fuel.
+- With Kitchen Expanded, Top up now fills a Professional Stove's fuel slots when its fuel backup is on.
+
 ## 0.9.15
 
 - Made for Survival Log 1.2.24806.

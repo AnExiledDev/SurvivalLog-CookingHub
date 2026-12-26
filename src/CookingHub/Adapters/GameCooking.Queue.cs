@@ -18,7 +18,6 @@ namespace CookingHub.Adapters;
 internal sealed partial class GameCooking
 {
     private const int HotPotMode = 1;
-    private const int UsesPowerType = 2;
 
     /// <summary>The GameCounter that holds the player's dish mode: 0 Mix, 1 Individual.</summary>
     private const string DishPriorityCounter = "cooking.dishPriority";
@@ -167,7 +166,7 @@ internal sealed partial class GameCooking
                 StackingUnits.IsPresent,
                 DifficultyExtraParams.CookDurationMul);
 
-            idle.Add(new IdleStove(stove, furniture.InstanceId == openId, HasHeat(world, cook, cooking)));
+            idle.Add(new IdleStove(stove, furniture.InstanceId == openId, HasHeat(world, furniture.InstanceId, cook, cooking)));
         }
 
         return idle;
@@ -185,12 +184,22 @@ internal sealed partial class GameCooking
         return false;
     }
 
-    /// <summary>The checks the Cook button makes before it starts: a fuel stove has fuel in, an electric one has power.</summary>
-    private static bool HasHeat(BattleLogicWorld world, Config_FurnitureCook cook, CookingComponent cooking)
+    /// <summary>
+    /// The checks the Cook button makes before it starts (<see cref="StoveHeat.HasHeat"/>). The fuel slots are read only
+    /// for a fuel stove, and Kitchen Expanded is asked only about a power station with the power out, the one case its
+    /// fuel backup changes.
+    /// </summary>
+    private bool HasHeat(BattleLogicWorld world, long furnitureId, Config_FurnitureCook cook, CookingComponent cooking)
     {
-        if (cook.CookType == UsesPowerType) return world._PowerManager is not { } power || !power.IsPowerOff();
-        if (cook.CookType != BurnsFuelType) return true;
+        var isPowerOff = world._PowerManager?.IsPowerOff() == true;
+        var hasFuelIn = cook.CookType == StoveHeat.BurnsFuel && HasFuelIn(cooking);
+        var canCookOnBackup = cook.CookType == StoveHeat.UsesPower && isPowerOff && KitchenStoves.CanCook(furnitureId, _log);
 
+        return StoveHeat.HasHeat(cook.CookType, isPowerOff, hasFuelIn, canCookOnBackup);
+    }
+
+    private static bool HasFuelIn(CookingComponent cooking)
+    {
         var slots = cooking.GetFuelSlots();
 
         for (var i = 0; slots != null && i < slots.Count; i++)
