@@ -32,9 +32,8 @@ internal sealed class CookSession
     private bool _isShowingUnlearned;
     private bool _isPuttingDishesAway;
     private bool _isSeasoning = true;
-    private bool _isPictureMenu;
 
-    /// <summary>The last kitchen sent while the picture menu is on, so a change of needs alone is sent without reading the kitchen again.</summary>
+    /// <summary>The last kitchen sent, so a change of needs alone is sent without reading the kitchen again.</summary>
     private Kitchen? _menuKitchen;
 
     private readonly OverlayDelta _delta = new();
@@ -74,7 +73,7 @@ internal sealed class CookSession
     private static bool IsChinese => GameLanguage.IsChinese();
 
     /// <summary>Called on the main thread at start and after each settings change; the page hears them at the next refresh.</summary>
-    public void UseSettings(bool isSpoilingFirst, bool isShowingOdds, bool isPuttingDishesAway, bool isShowingUnlearned, bool isPictureMenu, bool isSeasoning)
+    public void UseSettings(bool isSpoilingFirst, bool isShowingOdds, bool isPuttingDishesAway, bool isShowingUnlearned, bool isSeasoning)
     {
         _isSpoilingFirst = isSpoilingFirst;
         _isShowingOdds = isShowingOdds;
@@ -82,12 +81,8 @@ internal sealed class CookSession
         _isSeasoning = isSeasoning;
 
         if (isPuttingDishesAway && !_isPuttingDishesAway) _dishSweep.Ask();
-        // The catalog carries more per recipe while the picture menu is on, so it goes again either way.
-        if (isPictureMenu != _isPictureMenu) _sentCatalog = null;
 
         _isPuttingDishesAway = isPuttingDishesAway;
-        _isPictureMenu = isPictureMenu;
-        _watch.ReadsPictureMenu = isPictureMenu;
         _menuKitchen = null;
         ForgetSent();
     }
@@ -145,7 +140,7 @@ internal sealed class CookSession
     /// </summary>
     private void SendNeeds()
     {
-        if (!_isPictureMenu || _menuKitchen == null) return;
+        if (_menuKitchen == null) return;
 
         var stats = _watch.ReadStats();
 
@@ -319,6 +314,9 @@ internal sealed class CookSession
             case PageCommand.Fill fill:
                 Press($"fill {fill.RecipeId}", () => CookRun.Fill(_game, fill.RecipeId, _isSpoilingFirst, IsChinese, _queue, _isSeasoning));
                 break;
+            case PageCommand.FillUp fill:
+                Press($"fill up {fill.RecipeId}", () => CookRun.FillUp(_game, fill.RecipeId, _isSpoilingFirst, IsChinese, _queue, _isSeasoning));
+                break;
             case PageCommand.Add add:
                 Press($"add {add.ItemId}", () => CookRun.Add(_game, add.ItemId, IsChinese));
                 break;
@@ -453,8 +451,8 @@ internal sealed class CookSession
             var last = _last.For(stove.FurnitureId);
             var speedup = _cookSpeedup();
 
-            print = OverlayPrint.Of(kitchen, _isShowingOdds, _isSpoilingFirst, _queue, last, start, _isShowingUnlearned, speedup, _isPictureMenu, _isSeasoning);
-            _menuKitchen = _isPictureMenu ? kitchen : null;
+            print = OverlayPrint.Of(kitchen, _isShowingOdds, _isSpoilingFirst, _queue, last, start, _isShowingUnlearned, speedup, _isSeasoning);
+            _menuKitchen = kitchen;
 
             if (print == _shownPrint) return;
 
@@ -462,7 +460,7 @@ internal sealed class CookSession
             var seasoner = _isSeasoning ? new Seasoner(reserved?.Left ?? kitchen, stove, _isSpoilingFirst) : null;
             var extras = new StationExtras(last, start, _queue.For(stove.FurnitureId), reserved, speedup, seasoner);
 
-            overlay = CookView.Overlay(kitchen, stove, _isShowingOdds, extras, _isShowingUnlearned, _isPictureMenu);
+            overlay = CookView.Overlay(kitchen, stove, _isShowingOdds, extras, _isShowingUnlearned);
         }
         else
         {
@@ -507,7 +505,7 @@ internal sealed class CookSession
     private void SendCatalog(Cookbook book)
     {
         if (ReferenceEquals(book, _sentCatalog)) return;
-        if (_page.Catalog(CatalogView.Write(book, _isPictureMenu))) _sentCatalog = book;
+        if (_page.Catalog(CatalogView.Write(book))) _sentCatalog = book;
     }
 
     /// <summary>

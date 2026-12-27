@@ -147,8 +147,8 @@ public sealed record Stove(
 /// CookingMultiPot_UnlockLevel, 3 as shipped). DifficultyQuality is what the run's difficulty adds to every quality roll
 /// (DifficultyExtraParams.CookQualityDelta, 0 on Standard). PickDishLevel is the cooking level from which the player
 /// picks Mix or Individual (CookingPickDish_UnlockLevel, 4 as shipped). Stats are the player's hunger, mood, stamina,
-/// health and vitality, read only for the picture menu (null otherwise). Cookers are every kind of furniture that cooks,
-/// with the recipes each takes, read only for the picture menu (null otherwise).
+/// health and vitality, read only for the open cooking screen (null otherwise). Cookers are every kind of furniture that cooks,
+/// with the recipes each takes, read only for the open cooking screen (null otherwise).
 /// </summary>
 public sealed record Kitchen(
     Cookbook Book,

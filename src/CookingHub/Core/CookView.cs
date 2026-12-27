@@ -32,9 +32,9 @@ public static class CookView
     /// pantry and Repeat last, and the odds of each forecast line, keyed by recipe id so the page can check it
     /// is drawing on the lines C# read, with the nudges. The book lists only recipes the game itself shows, unless
     /// isShowingUnlearned asks for the rest too, each marked unlearned with the cooking level the tables show it at.
-    /// With isPictureMenu the picture menu's extras come too, under "layout"; without it the JSON is what it always was.
+    /// The cookers, the needs and the pot's layout come under "layout".
     /// </summary>
-    public static string Overlay(Kitchen kitchen, Stove stove, bool isShowingOdds, StationExtras? extras = null, bool isShowingUnlearned = false, bool isPictureMenu = false) => Json.Object(json =>
+    public static string Overlay(Kitchen kitchen, Stove stove, bool isShowingOdds, StationExtras? extras = null, bool isShowingUnlearned = false) => Json.Object(json =>
     {
         var advice = Advice.For(kitchen, stove);
         var station = extras ?? StationExtras.None;
@@ -98,7 +98,7 @@ public static class CookView
 
         json.WriteEndArray();
 
-        if (isPictureMenu) WriteLayout(json, kitchen, stove);
+        WriteLayout(json, kitchen, stove);
     });
 
     /// <summary>The overlay when no cooking panel is open, so the page clears what it drew.</summary>
@@ -145,7 +145,7 @@ public static class CookView
     }
 
     /// <summary>
-    /// What the picture menu draws besides the book: the pot's slots and the levels where several dishes and the dish
+    /// What the cooking screen draws besides the dishes: the pot's slots and the levels where several dishes and the dish
     /// mode open up, the player's needs, whether the pot will cook a Struggle Meal, the food no forecast dish uses (it
     /// goes back to the bag), each pot stack with the other foods of its type the player could put in instead, and the
     /// listed recipes this stove can't cook with the cookers that can.
@@ -394,11 +394,11 @@ public static class CookView
 /// </summary>
 public static class CatalogView
 {
-    /// <param name="isPictureMenu">
-    /// Each recipe also lists the items it names ("uses") and the food types it asks for ("tags"), which the picture
-    /// menu shows as type icons and filters by. A recipe that asks for food types is a mix ("mix").
-    /// </param>
-    public static string Write(Cookbook book, bool isPictureMenu = false) => Json.Object(json =>
+    /// <summary>
+    /// Each recipe also lists the items it names ("uses") and the food types it asks for ("tags"), which the screen
+    /// shows as type icons and filters by. A recipe that asks for food types is a mix ("mix").
+    /// </summary>
+    public static string Write(Cookbook book) => Json.Object(json =>
     {
         json.WriteStartArray("types");
 
@@ -447,13 +447,9 @@ public static class CatalogView
             json.WriteString("name", recipe.Name);
             json.WriteString("icon", DishIcon(book, recipe));
             json.WriteNumber("dish", NamedDish(recipe));
-
-            if (isPictureMenu)
-            {
-                WriteDistinct(json, "uses", recipe.Specific);
-                WriteDistinct(json, "tags", recipe.Tags);
-                json.WriteBoolean("mix", !recipe.IsExact && recipe.Tags.Count > 0);
-            }
+            WriteDistinct(json, "uses", recipe.Specific);
+            WriteDistinct(json, "tags", recipe.Tags);
+            json.WriteBoolean("mix", !recipe.IsExact && recipe.Tags.Count > 0);
 
             json.WriteEndObject();
         }
