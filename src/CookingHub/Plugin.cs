@@ -16,7 +16,7 @@ namespace CookingHub;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.cookinghub";
-    private const string Version = "0.10.0";
+    private const string Version = "0.10.1";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings and UI size all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -37,6 +37,9 @@ public sealed class Plugin : BasePlugin
         var isSpoilingFirst = Config.Bind("General", "FillSpoilingFirst", true,
             "When true, Load and Repeat last fill the pot with the food closest to spoiling first. When false, they use the freshest food first.\n" +
             "设为 true 时，「放入」和「重做上一道」会优先使用快变质的食材。设为 false 时，优先使用最新鲜的食材。");
+        var isSeasoning = Config.Bind("General", "UseSeasonings", true,
+            "When true, Load, Repeat last and queued dishes also put in the seasonings you have, closest to spoiling first, until the pot is full or one more wouldn't raise the quality. A seasoning that would turn the pot into a different dish is skipped, and so is one a queued dish needs. When false, only the dish's own ingredients go in.\n" +
+            "设为 true 时，「放入」「重做上一道」和排队的菜会自动加入你有的调味料，快变质的先用，直到锅满或再加也不能提高品质。会让锅里变成另一道菜的调味料不会加，排队的菜要用的也不会加。设为 false 时，只放这道菜本身的食材。");
         var isShowingOdds = Config.Bind("General", "ShowOdds", true,
             "When true, the cooking screen shows the chance of each quality under every dish it says the pot will make, with the reasons and what would raise it.\n" +
             "设为 true 时，烹饪界面会在锅里将做出的每道菜下方显示各品质的概率、原因，以及怎样提高。");
@@ -76,9 +79,9 @@ public sealed class Plugin : BasePlugin
             // The needs hook goes in only once the picture menu is first turned on, then stays in.
             if (isPictureMenu.Value) StatSignals.Apply(hooks);
 
-            session.UseSettings(isSpoilingFirst.Value, isShowingOdds.Value, isPuttingDishesAway.Value, isShowingUnlearned.Value, isPictureMenu.Value);
-            log.Write($"spoiling first {isSpoilingFirst.Value}, odds {isShowingOdds.Value}, put dishes away {isPuttingDishesAway.Value}, unlearned {isShowingUnlearned.Value}, picture menu {isPictureMenu.Value}");
-        }, isSpoilingFirst, isShowingOdds, isPuttingDishesAway, isShowingUnlearned, isPictureMenu);
+            session.UseSettings(isSpoilingFirst.Value, isShowingOdds.Value, isPuttingDishesAway.Value, isShowingUnlearned.Value, isPictureMenu.Value, isSeasoning.Value);
+            log.Write($"spoiling first {isSpoilingFirst.Value}, odds {isShowingOdds.Value}, put dishes away {isPuttingDishesAway.Value}, unlearned {isShowingUnlearned.Value}, picture menu {isPictureMenu.Value}, seasonings {isSeasoning.Value}");
+        }, isSpoilingFirst, isShowingOdds, isPuttingDishesAway, isShowingUnlearned, isPictureMenu, isSeasoning);
 
         CookTicker.Session = session;
         CookTicker.Log = log.Write;

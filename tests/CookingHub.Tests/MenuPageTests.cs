@@ -651,14 +651,40 @@ public class MenuPageTests
     }
 
     [Fact]
-    public void A_hot_pot_keeps_todays_screen()
+    public void A_hot_pot_shows_the_pot_without_drawing_a_dish()
     {
         var kitchen = BigKitchen(Stocked());
         var stove = kitchen.Stove ?? throw new InvalidOperationException();
         var page = Open(kitchen with { Stove = stove with { IsHotPot = true } }, BigRows);
 
-        Assert.Equal(0, Count(page, "cookingPage().querySelectorAll('.ch-menu')"));
-        Assert.False(page.Is(Screen + ".classList.contains('ch-menu-on')"));
-        Assert.Equal(Dishes, Count(page, "cookingPage().querySelectorAll('.book-item')"));
+        Assert.True(page.Is(Screen + ".classList.contains('ch-menu-on')"));
+        Assert.True(page.Is(Screen + ".classList.contains('ch-hotpot')"));
+        Assert.Equal(0, Count(page, Tiles));
+        Assert.Equal(0, Count(page, "cookingPage().querySelectorAll('.ch-cat')"));
+    }
+
+    [Fact]
+    public void Switching_between_a_hot_pot_and_a_stove_switches_the_screen()
+    {
+        var kitchen = BigKitchen(Stocked());
+        var stove = kitchen.Stove ?? throw new InvalidOperationException();
+        var hotPot = Overlay(kitchen with { Stove = stove with { IsHotPot = true } });
+        var page = Open(kitchen with { Stove = stove with { IsHotPot = true } }, BigRows);
+
+        page.Cooking(Overlay(kitchen));
+        Draw(page);
+
+        Assert.False(page.Is(Screen + ".classList.contains('ch-hotpot')"));
+        Assert.True(Count(page, Tiles) > 0);
+
+        page.Cooking(hotPot);
+        Draw(page);
+
+        Assert.True(page.Is(Screen + ".classList.contains('ch-hotpot')"));
+
+        page.Cooking(Overlay(kitchen, isPictureMenu: false));
+        Draw(page);
+
+        Assert.False(page.Is(Screen + ".classList.contains('ch-hotpot')"));
     }
 }

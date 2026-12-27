@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.1
+
+- Load, Repeat last and queued dishes now put in the seasonings you have too, closest to spoiling first, until the pot is full or one more wouldn't raise the quality. A seasoning that would turn the pot into a different dish is skipped, and so is one a queued dish needs. New setting `[General] UseSeasonings`, on by default.
+- Loading a second dish into a pot now takes out seasonings no dish needs when it needs their slots.
+- The odds in the recipe list and on the picture cards now count the seasonings Load would add, and the ones a recipe asks for.
+- The button that adds a seasoning no longer offers one that would turn the pot into a different dish.
+- The picture menu works on a hot pot now. It shows your bag, the pot and what the pot will give you.
+
 ## 0.10.0
 
 - Made for Survival Log 1.2.25264.

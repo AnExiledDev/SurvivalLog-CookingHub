@@ -713,6 +713,11 @@
       "zh": "设为 true 时，「放入」和「重做上一道」会优先使用快变质的食材。设为 false 时，优先使用最新鲜的食材。",
       "text": "true면 재료 넣기와 마지막 요리 다시 하기가 가장 빨리 상할 음식부터 냄비에 넣습니다. false면 가장 신선한 음식부터 씁니다."
     },
+    "CookingHub.config.General.UseSeasonings": {
+      "en": "When true, Load, Repeat last and queued dishes also put in the seasonings you have, closest to spoiling first, until the pot is full or one more wouldn't raise the quality. A seasoning that would turn the pot into a different dish is skipped, and so is one a queued dish needs. When false, only the dish's own ingredients go in.",
+      "zh": "设为 true 时，「放入」「重做上一道」和排队的菜会自动加入你有的调味料，快变质的先用，直到锅满或再加也不能提高品质。会让锅里变成另一道菜的调味料不会加，排队的菜要用的也不会加。设为 false 时，只放这道菜本身的食材。",
+      "text": "true이면 넣기, 마지막 요리 반복, 대기 중인 요리에 가지고 있는 조미료도 함께 넣습니다. 빨리 상하는 것부터 냄비가 가득 차거나 더 넣어도 품질이 오르지 않을 때까지 넣습니다. 다른 요리로 바뀌게 하는 조미료와 대기 중인 요리에 필요한 조미료는 넣지 않습니다. false이면 요리 재료만 넣습니다."
+    },
     "CookingHub.config.General.ShowOdds": {
       "en": "When true, the cooking screen shows the chance of each quality under every dish it says the pot will make, with the reasons and what would raise it.",
       "zh": "设为 true 时，烹饪界面会在锅里将做出的每道菜下方显示各品质的概率、原因，以及怎样提高。",

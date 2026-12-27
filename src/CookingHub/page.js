@@ -1473,6 +1473,7 @@
   var BAG_BOX = 'ch-bag';
   var POT_BOX = 'ch-potbox';
   var POT_SIDE = 'ch-potside';
+  var HOT_POT = 'ch-hotpot';
   var POT_NOTE_ID = 'ch-potnote';
   var SWAP_ID = 'ch-swap';
   // Tiles built before the grid is scrolled; the marker under the grid asks for the next batch as it comes into view.
@@ -1530,8 +1531,8 @@
     '.ch-potbox .pot-capacity-bar{margin-bottom:8px}.ch-potbox .fuel-section{margin-top:8px;padding-top:8px}.ch-potbox .fuel-queue{padding:5px 8px;min-height:0}',
     '.ch-menu-on .bottom-controls{flex:1 1 0;min-height:0;margin:0;gap:6px}.ch-menu-on .pot-sec{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.ch-menu-on .pot-head{margin-bottom:4px}',
     '.cooking-system.ch-menu-on .prediction-list{height:auto!important;flex:1 1 0;min-height:0}',
-    '.ch-menu-on .warning-box{min-height:0}.ch-menu-on .warning-box:empty,.ch-menu-on .progress-container{display:none!important}.ch-menu-on .cook-btn{padding:10px}',
-    '.cooking-system.ch-menu-on:not(.ch-potside)>.ch-potbox,.cooking-system.ch-menu-on:not(.ch-potside)>.right-panel{visibility:hidden;pointer-events:none}',
+    '.ch-menu-on .warning-box{min-height:0}.ch-menu-on .warning-box:empty,.ch-menu-on:not(.ch-hotpot) .progress-container{display:none!important}.ch-menu-on .cook-btn{padding:10px}',
+    '.cooking-system.ch-menu-on:not(.ch-potside):not(.ch-hotpot)>.ch-potbox,.cooking-system.ch-menu-on:not(.ch-potside):not(.ch-hotpot)>.right-panel{visibility:hidden;pointer-events:none}',
     '.ch-menu{grid-column:2;grid-row:1/4;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px 12px 0;overflow:hidden;contain:content;background:#17130f}',
     '.ch-tabs{grid-column:3;grid-row:1;display:flex;gap:4px;padding:10px 14px 0;background:#211b16;border-left:1px solid #ffffff1c;zoom:var(--chz)}',
     '.ch-tabs .ch-tab{flex:1 1 0;height:36px;line-height:36px;text-align:center;font-size:13px;color:#a9a196;border-bottom:2px solid #ffffff1c;cursor:pointer}',
@@ -1548,7 +1549,7 @@
     '.ch-menu .ch-chip.ch-sort{width:30px;padding:0;justify-content:center}.ch-menu .ch-chip.ch-word{width:auto;padding:0 10px}.ch-sort svg{width:14px;height:14px}',
     '.ch-pick{background:#ffc933;color:#17110a;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:bold;cursor:pointer}',
     '.ch-mscroll{flex:1 1 0;min-height:0;overflow-y:auto;contain:strict;padding-bottom:10px}',
-    '.ch-mscroll::-webkit-scrollbar,.ch-sbody::-webkit-scrollbar{width:6px}.ch-mscroll::-webkit-scrollbar-thumb,.ch-sbody::-webkit-scrollbar-thumb,.ch-next::-webkit-scrollbar-thumb{background:#5a4d3e;border-radius:3px}.ch-next::-webkit-scrollbar{height:5px}',
+    '.ch-mscroll::-webkit-scrollbar,.ch-hotpot>.right-panel::-webkit-scrollbar,.ch-sbody::-webkit-scrollbar{width:6px}.ch-hotpot>.right-panel::-webkit-scrollbar-thumb,.ch-mscroll::-webkit-scrollbar-thumb,.ch-sbody::-webkit-scrollbar-thumb,.ch-next::-webkit-scrollbar-thumb{background:#5a4d3e;border-radius:3px}.ch-next::-webkit-scrollbar{height:5px}',
     '.ch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-right:6px}',
     '.ch-more{height:1px}',
     '.ch-tile{position:relative;height:172px;box-sizing:border-box;border-radius:10px;border:2px solid #3a3128;background:#2c251e;cursor:pointer;contain:strict;color:#f4efe6;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:0 7px}',
@@ -1575,6 +1576,10 @@
     '.ch-orow.ch-sel{border-color:#fff}.ch-orow span{color:#a9a196;font-size:11px}',
     '#ch-side{grid-column:3;grid-row:2/4;z-index:1;display:flex;flex-direction:column;gap:10px;min-height:0;padding:12px 14px;overflow:hidden;contain:content;background:#211b16;border-left:1px solid #ffffff1c;zoom:var(--chz)}',
     '.ch-potside>#ch-side{display:none}',
+    '.cooking-system.ch-hotpot{grid-template-columns:auto max(440px,calc(440px*var(--chz)))}',
+    '.cooking-system.ch-hotpot>.ch-potbox,.cooking-system.ch-hotpot>.right-panel{grid-column:2}',
+    '.cooking-system.ch-hotpot>.right-panel{overflow-y:auto}.ch-hotpot .hotpot-panel,.ch-hotpot .bottom-controls{flex:none}.ch-hotpot .hotpot-readout{padding:8px 12px;gap:4px}.ch-hotpot .bottom-controls{margin-top:8px}',
+    '.ch-hotpot>.ch-menu,.ch-hotpot>.ch-tabs,.ch-hotpot>#ch-side,.ch-hotpot>.ch-strip{display:none}',
     '.ch-needs{display:grid;grid-template-columns:16px 1fr 78px;gap:6px 8px;align-items:center;font-size:12px;color:#d9cfc0}',
     '.ch-needs svg{width:14px;height:14px}',
     '.ch-nbar{position:relative;height:10px;border-radius:5px;background:#0e0b09;overflow:hidden}',
@@ -1611,9 +1616,13 @@
   // The screen the menu is on and everything it drew there, or null while no screen shows it.
   var menu = null;
 
-  // A hot pot keeps the game's hot pot readout, so it gets the usual screen.
   function isMenuShown() {
-    return !!overlay.layout && !(overlay.stove && overlay.stove.hotPot);
+    return !!overlay.layout;
+  }
+
+  // A hot pot cooks whatever is put in it, so its screen is the bag, the pot and the game's readout of what is in it.
+  function isHotPot() {
+    return !!(overlay.stove && overlay.stove.hotPot);
   }
 
   // Runs at every page check, so it only checks that the menu is still on this screen and asks for a draw when what
@@ -1627,6 +1636,11 @@
       if (!screen) return;
 
       menu = mountMenu(doc, win, screen);
+    }
+
+    if (menu.isHotPot !== isHotPot()) {
+      menu.isHotPot = isHotPot();
+      menu.screen.classList.toggle(HOT_POT, menu.isHotPot);
     }
 
     keepBagColumn();
@@ -1697,6 +1711,7 @@
       key: '',
       limit: MENU_BATCH,
       hasMore: false,
+      isHotPot: false,
       gameVersion: 0,
       list: [],
       byId: {},
@@ -1760,7 +1775,7 @@
   // The game fits its page to the window on resize, and that restyles the whole page twice. So it is asked only when
   // the frame has a new size, and before the dishes are drawn.
   function fitFrame() {
-    var key = [menu.zoom, menu.column && menu.column.handle ? 1 : 0].join(':');
+    var key = [menu.zoom, menu.column && menu.column.handle ? 1 : 0, menu.isHotPot ? 1 : 0].join(':');
 
     if (menu.fitKey === key) return;
 
@@ -1902,7 +1917,7 @@
     doc.removeEventListener('mousedown', state.onDown, true);
     doc.removeEventListener('click', state.onClick, true);
     [state.panel, state.tabs, state.side, state.strip].forEach(function (part) { part.remove(); });
-    [MENU_ON, POT_SIDE].forEach(function (name) { state.screen.classList.remove(name); });
+    [MENU_ON, POT_SIDE, HOT_POT].forEach(function (name) { state.screen.classList.remove(name); });
     state.screen.style.removeProperty('--chz');
 
     if (state.potPanel) state.potPanel.classList.remove(POT_BOX);
@@ -1918,14 +1933,17 @@
     menu.frame = 0;
     fitFrame();
 
-    var list = menuList();
+    if (!menu.isHotPot) {
+      var list = menuList();
 
-    drawMenuBar(list);
-    drawGrid(list);
-    drawOthers();
-    followCooking();
-    drawSide();
-    drawStrip();
+      drawMenuBar(list);
+      drawGrid(list);
+      drawOthers();
+      followCooking();
+      drawSide();
+      drawStrip();
+    }
+
     drawPotNote();
     keepSwap();
     tellColumnNeed();
@@ -2374,7 +2392,7 @@
   }
 
   function showPot() {
-    if (menuChoice.side === 'pot') return;
+    if (menuChoice.side === 'pot' || isHotPot()) return;
 
     chooseMenu(function () { menuChoice.side = 'pot'; });
 
@@ -2943,7 +2961,7 @@
 
     if (!column || !column.handle) return;
 
-    var selected = selectedDish();
+    var selected = menu.isHotPot ? null : selectedDish();
     var ids = selected && !selected.other ? (recipeOf(selected.id).uses || []).slice() : [];
     var key = ids.join(',');
 
