@@ -200,6 +200,11 @@
       "zh": "已将{0}移出队列。",
       "text": "{0}을(를) 대기열에서 뺐습니다."
     },
+    "CookingHub.Texts.QueueCleared": {
+      "en": "Cleared the queue.",
+      "zh": "已清空队列。",
+      "text": "대기열을 비웠습니다."
+    },
     "CookingHub.Texts.QueueStarted": {
       "en": "Started {0} from the queue on {1}.",
       "zh": "已从队列开始在{1}做{0}。",
@@ -635,6 +640,46 @@
       "zh": "把{0}换成：",
       "text": "{0} 대신:"
     },
+    "CookingHub.Texts.Page.fNear": {
+      "en": "One thing missing",
+      "zh": "只差一样",
+      "text": "재료 하나 부족"
+    },
+    "CookingHub.Texts.Page.fShort": {
+      "en": "Missing food",
+      "zh": "食材不足",
+      "text": "재료 부족"
+    },
+    "CookingHub.Texts.Page.tabPot": {
+      "en": "Pot",
+      "zh": "锅中",
+      "text": "냄비"
+    },
+    "CookingHub.Texts.Page.idle": {
+      "en": "Not cooking",
+      "zh": "没有在烹饪",
+      "text": "요리 중 아님"
+    },
+    "CookingHub.Texts.Page.cooking": {
+      "en": "Cooking",
+      "zh": "烹饪中",
+      "text": "요리 중"
+    },
+    "CookingHub.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "停止",
+      "text": "중지"
+    },
+    "CookingHub.Texts.Page.clearQueue": {
+      "en": "Clear queue",
+      "zh": "清空队列",
+      "text": "대기열 비우기"
+    },
+    "CookingHub.Texts.Page.stripEmpty": {
+      "en": "Dishes you queue show up here.",
+      "zh": "排队的菜会显示在这里。",
+      "text": "대기열에 넣은 요리가 여기에 표시됩니다."
+    },
     "CookingHub.Texts.Page.usesItem": {
       "en": "Showing dishes that use {0}. Click to show all.",
       "zh": "正在显示用到{0}的菜，点击显示全部。",
@@ -689,9 +734,9 @@
       "text": "요리 화면에 있는 Cooking Hub 탭과 레시피 책의 크기입니다. 퍼센트이며 75부터 200까지입니다. 0이면 Exiled's Toolkit의 UI 크기(UiScale)를 씁니다. 이 크기로 요리 화면이 창에 들어가지 않으면 들어갈 때까지 책이 작아집니다."
     },
     "CookingHub.config.Screen.NewLayout": {
-      "en": "When true, the cooking screen shows Cooking Hub's picture menu: big dish cards with their odds, filters, your needs and a side panel for the chosen dish, next to the pot. When false, the cooking screen looks the way it always has.",
-      "zh": "设为 true 时，烹饪界面会显示 Cooking Hub 的图片菜单：带成功率的大菜品卡片、筛选、你的各项状态，以及所选菜品的侧栏，放在锅旁边。设为 false 时，烹饪界面保持原样。",
-      "text": "true이면 요리 화면에 Cooking Hub의 그림 메뉴가 나옵니다. 확률이 붙은 큰 요리 카드, 필터, 내 상태, 고른 요리의 옆 패널이 냄비 옆에 놓입니다. false이면 요리 화면은 지금 그대로입니다."
+      "en": "When true, the cooking screen shows Cooking Hub's picture menu: a card with a big picture for every dish, filters, and tabs for the chosen dish, the pot and your pantry. When false, the cooking screen looks the way it always has.",
+      "zh": "设为 true 时，烹饪界面会显示 Cooking Hub 的图片菜单：每道菜一张大图卡片，可以筛选，旁边的标签页显示所选菜品、锅和食材库存。设为 false 时，烹饪界面保持原样。",
+      "text": "true이면 요리 화면에 Cooking Hub의 그림 메뉴가 나옵니다. 요리마다 큰 그림 카드가 있고 필터로 골라 볼 수 있으며, 옆의 탭에서 고른 요리, 냄비, 식재료를 볼 수 있습니다. false이면 요리 화면은 지금 그대로입니다."
     }
   }
 }

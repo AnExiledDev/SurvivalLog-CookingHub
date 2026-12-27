@@ -21,7 +21,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.cookinghub.cfg`, created th
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `NewLayout` | `false` | The cooking screen shows Cooking Hub's picture menu: big dish cards with their odds, filters, your needs and a side panel for the chosen dish, next to the pot. When `false`, the cooking screen looks the way it always has. Applies right away, even with the screen open. |
+| `NewLayout` | `false` | The cooking screen shows Cooking Hub's picture menu: a card with a big picture for every dish, filters, and tabs for the chosen dish, the pot and your pantry. When `false`, the cooking screen looks the way it always has. Applies right away, even with the screen open. |
 
 ## Diagnostics
 

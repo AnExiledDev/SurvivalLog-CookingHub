@@ -51,6 +51,7 @@ public static class Texts
     public static readonly Phrase QueueFull = new("The queue is full.", "队列已满。");
     public static readonly Phrase SetAside = new("The ingredients for {0} are reserved for queued dishes.", "做{0}的食材已留给排队的菜。");
     public static readonly Phrase Unqueued = new("Removed {0} from the queue.", "已将{0}移出队列。");
+    public static readonly Phrase QueueCleared = new("Cleared the queue.", "已清空队列。");
     public static readonly Phrase QueueStarted = new("Started {0} from the queue on {1}.", "已从队列开始在{1}做{0}。");
     public static readonly Phrase QueueNotStarted = new("Loaded {1} for {0} from the queue, but it didn't start cooking. Press Start Cooking yourself.", "已从队列为{0}在{1}放好食材，但没有开始烹饪。请手动点击「开始烹饪」。");
     public static readonly Phrase QueueNoHeat = new("{0} has dishes queued but no fuel or power.", "{0}有排队的菜，但没有燃料或电力。");
@@ -141,6 +142,14 @@ public static class Texts
         ("struggle", new("Nothing in the pot makes a dish, so it will cook {0}.", "锅里的食材做不成任何菜，会做出{0}。")),
         ("spare", new("No dish uses {0}, so it goes back to your bag.", "没有菜用到{0}，做完后会退回背包。")),
         ("swapFor", new("Swap {0} for:", "把{0}换成：")),
+        ("fNear", new("One thing missing", "只差一样")),
+        ("fShort", new("Missing food", "食材不足")),
+        ("tabPot", new("Pot", "锅中")),
+        ("idle", new("Not cooking", "没有在烹饪")),
+        ("cooking", new("Cooking", "烹饪中")),
+        ("stop", new("Stop", "停止")),
+        ("clearQueue", new("Clear queue", "清空队列")),
+        ("stripEmpty", new("Dishes you queue show up here.", "排队的菜会显示在这里。")),
         ("usesItem", new("Showing dishes that use {0}. Click to show all.", "正在显示用到{0}的菜，点击显示全部。")),
     };
 

@@ -335,6 +335,9 @@ internal sealed class CookSession
             case PageCommand.Unqueue unqueue:
                 Press($"unqueue {unqueue.RecipeId}", () => PressQueue(unqueue.RecipeId, false));
                 break;
+            case PageCommand.ClearQueue:
+                Press("clear queue", ClearQueue);
+                break;
             case PageCommand.Trade trade:
                 Press($"trade {trade.InstanceId} for {trade.ItemId}", () => CookRun.Trade(_game, trade.InstanceId, trade.ItemId, IsChinese));
                 break;
@@ -344,6 +347,15 @@ internal sealed class CookSession
     }
 
     /// <summary>Adds a dish to the open stove's queue, or takes one off; the queue is tried at once, not at the next tick.</summary>
+    private Pressed ClearQueue()
+    {
+        if (_game.Read() is not CookRead.Ready { Kitchen.Stove: { } stove }) return new Pressed(false, Texts.NoStove.Pick(IsChinese));
+
+        _queue = _queue.Clear(stove.FurnitureId);
+
+        return new Pressed(true, Texts.QueueCleared.Pick(IsChinese));
+    }
+
     private Pressed PressQueue(int recipeId, bool isAdding)
     {
         if (_game.Read() is not CookRead.Ready { Kitchen: { Stove: { } stove } kitchen }) return new Pressed(false, Texts.NoStove.Pick(IsChinese));

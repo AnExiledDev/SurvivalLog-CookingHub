@@ -200,6 +200,11 @@
       "zh": "已将{0}移出队列。",
       "text": "Retiré de la file : {0}."
     },
+    "CookingHub.Texts.QueueCleared": {
+      "en": "Cleared the queue.",
+      "zh": "已清空队列。",
+      "text": "File vidée."
+    },
     "CookingHub.Texts.QueueStarted": {
       "en": "Started {0} from the queue on {1}.",
       "zh": "已从队列开始在{1}做{0}。",
@@ -635,6 +640,46 @@
       "zh": "把{0}换成：",
       "text": "Remplacer {0} par :"
     },
+    "CookingHub.Texts.Page.fNear": {
+      "en": "One thing missing",
+      "zh": "只差一样",
+      "text": "Il manque une chose"
+    },
+    "CookingHub.Texts.Page.fShort": {
+      "en": "Missing food",
+      "zh": "食材不足",
+      "text": "Ingrédients manquants"
+    },
+    "CookingHub.Texts.Page.tabPot": {
+      "en": "Pot",
+      "zh": "锅中",
+      "text": "Marmite"
+    },
+    "CookingHub.Texts.Page.idle": {
+      "en": "Not cooking",
+      "zh": "没有在烹饪",
+      "text": "Rien ne cuit"
+    },
+    "CookingHub.Texts.Page.cooking": {
+      "en": "Cooking",
+      "zh": "烹饪中",
+      "text": "En cuisson"
+    },
+    "CookingHub.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "停止",
+      "text": "Arrêter"
+    },
+    "CookingHub.Texts.Page.clearQueue": {
+      "en": "Clear queue",
+      "zh": "清空队列",
+      "text": "Vider la file"
+    },
+    "CookingHub.Texts.Page.stripEmpty": {
+      "en": "Dishes you queue show up here.",
+      "zh": "排队的菜会显示在这里。",
+      "text": "Les plats mis en file apparaissent ici."
+    },
     "CookingHub.Texts.Page.usesItem": {
       "en": "Showing dishes that use {0}. Click to show all.",
       "zh": "正在显示用到{0}的菜，点击显示全部。",
@@ -690,9 +735,9 @@
       "text": "Taille des onglets et du livre de recettes de Cooking Hub sur l'écran de cuisine, en pourcentage, de 75 à 200. À 0, ils prennent la taille d'interface d'Exiled's Toolkit (UiScale). Si l'écran ne tient pas dans la fenêtre, le livre rétrécit jusqu'à ce qu'il tienne."
     },
     "CookingHub.config.Screen.NewLayout": {
-      "en": "When true, the cooking screen shows Cooking Hub's picture menu: big dish cards with their odds, filters, your needs and a side panel for the chosen dish, next to the pot. When false, the cooking screen looks the way it always has.",
-      "zh": "设为 true 时，烹饪界面会显示 Cooking Hub 的图片菜单：带成功率的大菜品卡片、筛选、你的各项状态，以及所选菜品的侧栏，放在锅旁边。设为 false 时，烹饪界面保持原样。",
-      "text": "Sur true, l'écran de cuisine affiche le menu en images de Cooking Hub : de grandes cartes de plats avec leurs chances, des filtres, vos besoins et un panneau pour le plat choisi, à côté de la marmite. Sur false, l'écran de cuisine reste comme avant."
+      "en": "When true, the cooking screen shows Cooking Hub's picture menu: a card with a big picture for every dish, filters, and tabs for the chosen dish, the pot and your pantry. When false, the cooking screen looks the way it always has.",
+      "zh": "设为 true 时，烹饪界面会显示 Cooking Hub 的图片菜单：每道菜一张大图卡片，可以筛选，旁边的标签页显示所选菜品、锅和食材库存。设为 false 时，烹饪界面保持原样。",
+      "text": "Sur true, l'écran de cuisine affiche le menu en images de Cooking Hub : une carte avec une grande image pour chaque plat, des filtres, et des onglets pour le plat choisi, la marmite et vos ingrédients. Sur false, l'écran de cuisine reste comme avant."
     }
   }
 }

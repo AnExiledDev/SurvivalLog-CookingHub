@@ -21,6 +21,8 @@ public class MenuPageTests
     private const string Tiles = "cookingPage().querySelectorAll('.ch-tile')";
     private const string ShownTiles = Tiles + ".filter(function (t) { return !t.classList.contains('ch-off'); })";
     private const string Screen = "cookingPage().getElementById('cookingSystem')";
+    private const string Strip = "cookingPage().querySelector('.ch-strip')";
+    private const string PageFits = "cookingFrame.contentWindow.resizes";
     private const string BagPanel = "cookingPage().getElementById('backpackGrid').parentNode";
 
     private static readonly Cookbook BigBook = Book with { Recipes = WithDishes() };
@@ -52,8 +54,8 @@ public class MenuPageTests
     private static string Rows(IEnumerable<int> ids, Cookbook book) =>
         "[" + string.Join(",", ids.Select(id => $"{{recipeId:{id},name:'{book.Recipes[id].Name}',status:1,variantCount:1,dishId:{id}}}")) + "]";
 
-    private static string Overlay(Kitchen kitchen, bool isPictureMenu = true) =>
-        CookView.Overlay(kitchen, kitchen.Stove ?? throw new InvalidOperationException(), isShowingOdds: true, isPictureMenu: isPictureMenu);
+    private static string Overlay(Kitchen kitchen, bool isPictureMenu = true, StationExtras? extras = null) =>
+        CookView.Overlay(kitchen, kitchen.Stove ?? throw new InvalidOperationException(), isShowingOdds: true, extras, isPictureMenu: isPictureMenu);
 
     /// <summary>
     /// The cooking screen open with the book, the bag and the pot, the overlay sent and every asked for frame drawn.
@@ -83,6 +85,8 @@ public class MenuPageTests
     private static string TileOf(int id) => Tiles + $".filter(function (t) {{ return t.__chId === {id}; }})[0]";
 
     private static string Chip(string choice) => $"cookingPage().querySelectorAll('.ch-chip').filter(function (c) {{ return c.__chChoice === '{choice}'; }})[0]";
+
+    private static string SideTab(string name) => $"cookingPage().querySelectorAll('.ch-tab').filter(function (t) {{ return t.getAttribute('data-side') === '{name}'; }})[0]";
 
     private static void Draw(PageScript page) => page.Run("flushFrames()");
 
@@ -521,6 +525,129 @@ public class MenuPageTests
         Draw(page);
 
         Assert.Equal(2, Count(page, ShownTiles));
+    }
+
+    // The game restyles its whole page twice each time it fits itself to the window, so the menu may ask only when the
+    // frame has a new size.
+    [Fact]
+    public void Opening_asks_the_page_to_fit_once_and_later_draws_never_ask_again()
+    {
+        var game = Stocked();
+        var page = Open(BigKitchen(game), BigRows, setup: "setBagColumn(fakeBagColumn())");
+
+        Assert.Equal(1, Number(page, PageFits));
+
+        page.Click(TileOf(FirstDish));
+        Draw(page);
+        page.Click(SideTab("pot"));
+        Draw(page);
+        game.Stock.RemoveAll(stack => stack.ItemId == Pork);
+        page.Cooking(Overlay(BigKitchen(game)));
+        Draw(page);
+
+        Assert.Equal(1, Number(page, PageFits));
+
+        page.Run("setBagColumn(null)");
+        Draw(page);
+
+        Assert.Equal(2, Number(page, PageFits));
+    }
+
+    [Fact]
+    public void The_pot_and_the_chosen_dish_share_one_place()
+    {
+        var page = Open(BigKitchen(Stocked()), BigRows);
+
+        Assert.False(page.Is(Screen + ".classList.contains('ch-potside')"));
+
+        page.Click(SideTab("pot"));
+        Draw(page);
+
+        Assert.True(page.Is(Screen + ".classList.contains('ch-potside')"));
+
+        page.Click(SideTab("dish"));
+        Draw(page);
+
+        Assert.False(page.Is(Screen + ".classList.contains('ch-potside')"));
+    }
+
+    [Fact]
+    public void Each_filter_counts_its_dishes_and_a_second_press_shows_them_all_again()
+    {
+        var game = Stocked();
+
+        game.Stock.RemoveAll(stack => stack.ItemId == Pork);
+
+        var page = Open(BigKitchen(game), BigRows);
+
+        Assert.Equal((Dishes - 1).ToString(CultureInfo.InvariantCulture), page.Text(Chip("cook") + ".__chCount.textContent"));
+        Assert.Equal(Dishes.ToString(CultureInfo.InvariantCulture), page.Text(Chip("notmade") + ".__chCount.textContent"));
+        Assert.Equal("0", page.Text(Chip("fav") + ".__chCount.textContent"));
+
+        page.Click(Chip("fav"));
+        Draw(page);
+
+        Assert.Equal(0, Count(page, ShownTiles));
+
+        page.Click(Chip("fav"));
+        Draw(page);
+
+        Assert.Equal(40, Count(page, ShownTiles));
+    }
+
+    [Fact]
+    public void The_strip_lists_the_queue_takes_one_dish_out_and_clears_it()
+    {
+        var kitchen = BigKitchen(Stocked());
+        var page = Open(kitchen, BigRows);
+
+        Assert.Equal("Dishes you queue show up here.", page.Text(Strip + ".querySelector('.ch-next').textContent"));
+        Assert.Equal(0, Count(page, Strip + ".querySelectorAll('.ch-x')"));
+
+        page.Cooking(Overlay(kitchen, extras: new StationExtras(null, 0, new[] { FirstDish, PorkDish })));
+        Draw(page);
+
+        Assert.Equal(2, Count(page, Strip + ".querySelectorAll('.ch-qd')"));
+        Assert.Contains("Dish 005", page.Text(Strip + ".querySelectorAll('.ch-qd')[1].textContent"));
+
+        page.Click(Strip + ".querySelectorAll('.ch-qd')[1].querySelector('.interactive-btn')");
+
+        Assert.Equal(new PageCommand.Unqueue(PorkDish), Assert.Single(page.Sent.OfType<PageCommand.Unqueue>()));
+
+        // The page sends nothing more until the plugin answers the press.
+        page.Status("Removed from the queue.");
+        page.Cooking(Overlay(kitchen, extras: new StationExtras(null, 0, new[] { FirstDish })));
+        Draw(page);
+        page.Click(Strip + ".querySelector('.ch-x')");
+
+        Assert.Single(page.Sent.OfType<PageCommand.ClearQueue>());
+
+        page.Cooking(Overlay(kitchen));
+        Draw(page);
+
+        Assert.Equal(0, Count(page, Strip + ".querySelectorAll('.ch-x')"));
+    }
+
+    [Fact]
+    public void The_strip_names_the_dish_that_cooks_and_Stop_presses_the_games_button()
+    {
+        var kitchen = BigKitchen(Stocked());
+        var stove = kitchen.Stove ?? throw new InvalidOperationException();
+        var page = Open(kitchen, BigRows);
+
+        Assert.Equal("Not cooking", page.Text(Strip + ".querySelector('.ch-run').textContent"));
+        Assert.Equal(0, Count(page, Strip + ".querySelectorAll('.ch-stopbtn')"));
+
+        page.Run("cookingFrame.contentWindow.State.isCooking = true");
+        page.Cooking(Overlay(kitchen with { Stove = stove with { IsCooking = true } }, extras: new StationExtras(FirstDish, 0, Array.Empty<int>())));
+        Draw(page);
+
+        Assert.Contains("Dish 001", page.Text(Strip + ".querySelector('.ch-run').textContent"));
+        Assert.Equal(0, Number(page, "cookPresses"));
+
+        page.Click(Strip + ".querySelector('.ch-stopbtn')");
+
+        Assert.Equal(1, Number(page, "cookPresses"));
     }
 
     [Fact]

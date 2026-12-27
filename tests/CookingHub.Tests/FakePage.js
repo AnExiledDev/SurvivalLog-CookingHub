@@ -49,6 +49,12 @@ var FakeElement = class {
     // and then sees which elements a draw touched.
     this.writes = 0;
     this.style = new Proxy({}, {
+      get: function (target, key) {
+        if (key === 'setProperty') return function (name, value) { element.wrote(); target[name] = value; };
+        if (key === 'removeProperty') return function (name) { element.wrote(); delete target[name]; };
+
+        return target[key];
+      },
       set: function (target, key, value) {
         element.wrote();
         target[key] = value;

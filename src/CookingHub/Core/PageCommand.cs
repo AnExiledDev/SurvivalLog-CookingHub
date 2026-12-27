@@ -36,6 +36,9 @@ public abstract record PageCommand
     /// <summary>Take a dish out of the open stove's queue.</summary>
     public sealed record Unqueue(int RecipeId) : PageCommand;
 
+    /// <summary>Take every dish out of the open stove's queue.</summary>
+    public sealed record ClearQueue : PageCommand;
+
     /// <summary>Fill the open stove's free fuel slots from the bag and storage.</summary>
     public sealed record TopUp : PageCommand;
 
@@ -67,6 +70,7 @@ public abstract record PageCommand
             ("repeat", 1) => new Repeat(),
             ("queue", 2) when TryId(parts[1], out var recipeId) => new Queue(recipeId),
             ("unqueue", 2) when TryId(parts[1], out var recipeId) => new Unqueue(recipeId),
+            ("clearqueue", 1) => new ClearQueue(),
             ("topup", 1) => new TopUp(),
             ("swap", 2) when TryId(parts[1], out var itemId) => new Swap(itemId),
             ("trade", 3) when TryInstance(parts[1], out var instanceId) && TryId(parts[2], out var itemId) => new Trade(instanceId, itemId),
