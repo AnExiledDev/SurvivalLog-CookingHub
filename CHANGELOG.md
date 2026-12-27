@@ -1,8 +1,15 @@
 # Changelog
 
-## 0.9.16
+## 0.10.0
 
 - Made for Survival Log 1.2.25264.
+- New setting `[Screen] NewLayout`, off by default. Turn it on and the cooking screen becomes a picture menu: a big card for every dish the open stove can cook, coloured green when you can cook it, amber when one thing is needed first, red when you're short and grey when it's locked, each with its Perfect chance as a ring. Filter by All, Can cook, New, Not made, Favorites, Mixes or a food type, search, and sort the way the recipe book does.
+- In the picture menu, dishes for other cookers sit in a folded list under the cards, and each names the cooker it needs.
+- In the picture menu, the side panel shows your Satiety, Morale, Stamina, Fitness and Life as bars, and what the chosen dish adds to each.
+- In the picture menu, the pot warns you when nothing in it makes a dish, so it would cook a Struggle Meal, and names the food no dish uses, which goes back to your bag.
+- In the picture menu, clicking a food in the pot offers other food of the same type you have, and swaps it in with one click. Right click still takes it out.
+- With Storage Hub's bag column on, the picture menu shows it on the left, lights up the food the chosen dish needs, and picking an item there shows only the dishes that use it.
+- Turning `NewLayout` off puts the cooking screen back the way it was, even while it's open. A hot pot keeps the screen it has now.
 - With Kitchen Expanded, the cooking queue now starts dishes on a Professional Stove during a power outage when its fuel backup is on and it has fuel.
 - With Kitchen Expanded, Top up now fills a Professional Stove's fuel slots when its fuel backup is on.
 

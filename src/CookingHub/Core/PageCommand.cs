@@ -42,6 +42,9 @@ public abstract record PageCommand
     /// <summary>Swap the spoiled units of an item in the open stove's pot for fresh ones.</summary>
     public sealed record Swap(int ItemId) : PageCommand;
 
+    /// <summary>Take one stack out of the open stove's pot and put the same amount of another food in its place.</summary>
+    public sealed record Trade(long InstanceId, int ItemId) : PageCommand;
+
     public static bool IsOurs(string? message) => message != null && message.StartsWith(Prefix, System.StringComparison.Ordinal);
 
     public static PageCommand? Parse(string? message)
@@ -66,9 +69,12 @@ public abstract record PageCommand
             ("unqueue", 2) when TryId(parts[1], out var recipeId) => new Unqueue(recipeId),
             ("topup", 1) => new TopUp(),
             ("swap", 2) when TryId(parts[1], out var itemId) => new Swap(itemId),
+            ("trade", 3) when TryInstance(parts[1], out var instanceId) && TryId(parts[2], out var itemId) => new Trade(instanceId, itemId),
             _ => null,
         };
     }
+
+    private static bool TryInstance(string text, out long id) => long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out id) && id > 0;
 
     private static bool IsSwitch(string text) => text is "0" or "1";
 

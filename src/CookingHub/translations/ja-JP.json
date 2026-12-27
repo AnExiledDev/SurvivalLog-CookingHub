@@ -550,6 +550,96 @@
       "zh": "烹饪等级 {0}：掷点 {1}-100",
       "text": "料理レベル {0}：判定 {1}-100"
     },
+    "CookingHub.Texts.Traded": {
+      "en": "Swapped {0} for {1}.",
+      "zh": "已把{0}换成{1}。",
+      "text": "{0}を{1}に替えました。"
+    },
+    "CookingHub.Texts.NotInPot": {
+      "en": "That food is no longer in the pot.",
+      "zh": "这份食材已经不在锅里了。",
+      "text": "その食材はもう鍋にありません。"
+    },
+    "CookingHub.Texts.Page.tabDish": {
+      "en": "Dish",
+      "zh": "菜品",
+      "text": "料理"
+    },
+    "CookingHub.Texts.Page.fCanCook": {
+      "en": "Can cook",
+      "zh": "能做",
+      "text": "作れる"
+    },
+    "CookingHub.Texts.Page.fNotMade": {
+      "en": "Not made",
+      "zh": "没做过",
+      "text": "未調理"
+    },
+    "CookingHub.Texts.Page.fFav": {
+      "en": "Favorites",
+      "zh": "收藏",
+      "text": "お気に入り"
+    },
+    "CookingHub.Texts.Page.fMix": {
+      "en": "Mixes",
+      "zh": "混合菜",
+      "text": "ミックス"
+    },
+    "CookingHub.Texts.Page.otherCookers": {
+      "en": "Dishes for other cookers",
+      "zh": "其他灶具的菜",
+      "text": "ほかの調理器具の料理"
+    },
+    "CookingHub.Texts.Page.cookOn": {
+      "en": "Cook this on: {0}",
+      "zh": "请用这些灶具做：{0}",
+      "text": "調理できる器具：{0}"
+    },
+    "CookingHub.Texts.Page.cookOnNone": {
+      "en": "No cooker can make this.",
+      "zh": "没有灶具能做这道菜。",
+      "text": "この料理を作れる器具はありません。"
+    },
+    "CookingHub.Texts.Page.pickDish": {
+      "en": "Click a dish to see what it needs.",
+      "zh": "点击菜品，查看需要的食材。",
+      "text": "料理をクリックすると必要な食材が見られます。"
+    },
+    "CookingHub.Texts.Page.rSlots": {
+      "en": "This stove holds {0} ingredients. Seasonings take a slot too.",
+      "zh": "这个灶具能放 {0} 份食材，调味料也占一格。",
+      "text": "このコンロには食材が {0} 個入ります。調味料も1枠使います。"
+    },
+    "CookingHub.Texts.Page.rMulti": {
+      "en": "From cooking level {0}, one pot can cook several dishes.",
+      "zh": "烹饪等级 {0} 起，一锅可以做多道菜。",
+      "text": "料理レベル {0} から、1つの鍋で複数の料理を作れます。"
+    },
+    "CookingHub.Texts.Page.rMode": {
+      "en": "From cooking level {0}, you can pick {1} or {2} under the pot.",
+      "zh": "烹饪等级 {0} 起，可以在锅下方选择「{1}」或「{2}」。",
+      "text": "料理レベル {0} から、鍋の下で「{1}」か「{2}」を選べます。"
+    },
+    "CookingHub.Texts.Page.struggle": {
+      "en": "Nothing in the pot makes a dish, so it will cook {0}.",
+      "zh": "锅里的食材做不成任何菜，会做出{0}。",
+      "text": "鍋の中身ではどの料理も作れないので、{0}になります。"
+    },
+    "CookingHub.Texts.Page.spare": {
+      "en": "No dish uses {0}, so it goes back to your bag.",
+      "zh": "没有菜用到{0}，做完后会退回背包。",
+      "text": "{0}はどの料理にも使われないので、バッグに戻ります。"
+    },
+    "CookingHub.Texts.Page.swapFor": {
+      "en": "Swap {0} for:",
+      "zh": "把{0}换成：",
+      "text": "{0}の替わり："
+    },
+    "CookingHub.Texts.Page.usesItem": {
+      "en": "Showing dishes that use {0}. Click to show all.",
+      "zh": "正在显示用到{0}的菜，点击显示全部。",
+      "text": "{0}を使う料理を表示中。クリックですべて表示。"
+    },
     "CookingHub.Texts.PageCounts.partSeason.One": {
       "en": "{0} seasoning",
       "zh": "{0} 种调味料",
@@ -597,6 +687,11 @@
       "en": "The size of Cooking Hub's tabs and recipe book on the cooking screen, in percent, from 75 to 200. At 0 they use the UI size set in Exiled's Toolkit (its UiScale). If the cooking screen wouldn't fit in the window at this size, the book shrinks until it does.",
       "zh": "烹饪界面上 Cooking Hub 的标签页和菜谱的大小（百分比），范围 75 到 200。设为 0 时跟随 Exiled's Toolkit 的界面大小（它的 UiScale）。按这个大小烹饪界面放不进窗口时，菜谱会缩小到刚好放得下。",
       "text": "料理画面にあるCooking Hubのタブとレシピブックの大きさです。パーセントで、75から200まで。0ならExiled's ToolkitのUIサイズ（UiScale）を使います。この大きさで料理画面がウィンドウに収まらない場合は、収まるまでブックが小さくなります。"
+    },
+    "CookingHub.config.Screen.NewLayout": {
+      "en": "When true, the cooking screen shows Cooking Hub's picture menu: big dish cards with their odds, filters, your needs and a side panel for the chosen dish, next to the pot. When false, the cooking screen looks the way it always has.",
+      "zh": "设为 true 时，烹饪界面会显示 Cooking Hub 的图片菜单：带成功率的大菜品卡片、筛选、你的各项状态，以及所选菜品的侧栏，放在锅旁边。设为 false 时，烹饪界面保持原样。",
+      "text": "trueにすると、料理画面にCooking Hubの写真メニューが出ます。確率つきの大きな料理カード、絞り込み、あなたの各ステータス、選んだ料理のサイドパネルが鍋の横に並びます。falseなら料理画面はいつものままです。"
     }
   }
 }
